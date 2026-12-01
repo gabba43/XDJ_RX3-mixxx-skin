@@ -42,6 +42,20 @@ Or install directly into a local Mixxx source checkout's `res/skins/` directory:
 ./install-linux.sh --mixxx-src /path/to/mixxx
 ```
 
+For a custom `--settings-path` / `--resource-path` launch (e.g. `~/.cache/mixxx-bpm-improvements/build/mixxx --resource-path ~/mixxx/res --settings-path ~/.config/mixxx-bpm-improvements`), install into your custom settings folder (keeps `~/mixxx` clean):
+
+```bash
+./install-linux.sh --target ~/.config/mixxx-bpm-improvements/skins/XDJ_RX3
+```
+
+Or copy an already installed skin from `~/.mixxx/skins/XDJ_RX3`:
+
+```bash
+mkdir -p ~/.config/mixxx-bpm-improvements/skins && cp -r ~/.mixxx/skins/XDJ_RX3 ~/.config/mixxx-bpm-improvements/skins/
+# Or into --resource-path (~/mixxx/res/skins):
+cp -r ~/.mixxx/skins/XDJ_RX3 ~/mixxx/res/skins/
+```
+
 ### macOS
 
 ```bash

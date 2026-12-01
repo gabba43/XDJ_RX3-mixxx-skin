@@ -1,0 +1,128 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>RX3LibraryPage</ObjectName>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <!-- Standard Mixxx 2.7 Library & Auto-DJ Workspace -->
+      <WidgetGroup>
+        <ObjectName>LibraryContainer</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Children>
+          <Splitter>
+            <ObjectName>LibrarySplitter</ObjectName>
+            <SizePolicy>me,me</SizePolicy>
+            <SplitSizes>1,5</SplitSizes>
+            <SplitSizesConfigKey>[Skin],librarySidebar_splitsize</SplitSizesConfigKey>
+            <Collapsible>1,0</Collapsible>
+            <Children>
+              <!-- Left Sidebar: Preview Deck, SearchBox, Library Tree (incl. Auto DJ), CoverArt -->
+              <WidgetGroup>
+                <ObjectName>LibSidebarContainer</ObjectName>
+                <Layout>vertical</Layout>
+                <SizePolicy>min,me</SizePolicy>
+                <MinimumSize>170,0</MinimumSize>
+                <Children>
+                  <Template src="skin:preview_deck.xml"/>
+
+                  <WidgetGroup>
+                    <ObjectName>SearchRow</ObjectName>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>min,max</SizePolicy>
+                    <Children>
+                      <WidgetGroup>
+                        <ObjectName>SearchLineBox</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <SizePolicy>me,max</SizePolicy>
+                        <Children>
+                          <SearchBox/>
+                        </Children>
+                      </WidgetGroup>
+
+                      <PushButton>
+                        <TooltipId>show_previewdeck</TooltipId>
+                        <ObjectName>LibToggleBtn</ObjectName>
+                        <Size>26f,24f</Size>
+                        <NumberStates>2</NumberStates>
+                        <State><Number>0</Number><Text>PRV</Text></State>
+                        <State><Number>1</Number><Text>PRV</Text></State>
+                        <Connection>
+                          <ConfigKey persist="true">[Skin],show_preview_decks</ConfigKey>
+                        </Connection>
+                      </PushButton>
+
+                      <PushButton>
+                        <TooltipId>show_coverart</TooltipId>
+                        <ObjectName>LibToggleBtn</ObjectName>
+                        <Size>26f,24f</Size>
+                        <NumberStates>2</NumberStates>
+                        <State><Number>0</Number><Text>ART</Text></State>
+                        <State><Number>1</Number><Text>ART</Text></State>
+                        <Connection>
+                          <ConfigKey persist="true">[Skin],show_library_coverart</ConfigKey>
+                        </Connection>
+                      </PushButton>
+                    </Children>
+                  </WidgetGroup>
+
+                  <Splitter>
+                    <ObjectName>SidebarCoverSplitter</ObjectName>
+                    <SizePolicy>me,me</SizePolicy>
+                    <SplitSizes>3,1</SplitSizes>
+                    <SplitSizesConfigKey>[Skin],coverArt_splitsize</SplitSizesConfigKey>
+                    <Orientation>vertical</Orientation>
+                    <Collapsible>0,1</Collapsible>
+                    <Children>
+                      <WidgetGroup>
+                        <ObjectName>SidebarBox</ObjectName>
+                        <Layout>vertical</Layout>
+                        <Children>
+                          <LibrarySidebar/>
+                        </Children>
+                      </WidgetGroup>
+
+                      <WidgetGroup>
+                        <ObjectName>LibraryCoverArtBox</ObjectName>
+                        <Layout>vertical</Layout>
+                        <Connection>
+                          <ConfigKey persist="true">[Skin],show_library_coverart</ConfigKey>
+                          <BindProperty>visible</BindProperty>
+                        </Connection>
+                        <Children>
+                          <CoverArt>
+                            <SizePolicy>me,me</SizePolicy>
+                            <MinimumSize>60,60</MinimumSize>
+                          </CoverArt>
+                        </Children>
+                      </WidgetGroup>
+                    </Children>
+                  </Splitter>
+                </Children>
+              </WidgetGroup>
+
+              <!-- Right Pane: Mixxx Library Table + Native Auto-DJ Queue (DlgAutoDJ) -->
+              <Library>
+                <ShowButtonText>true</ShowButtonText>
+                <TrackTableBackgroundColorOpacity>0.18</TrackTableBackgroundColorOpacity>
+                <SignalColor>#1d6fe0</SignalColor>
+              </Library>
+            </Children>
+          </Splitter>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Bottom Compact Decks Bar (always visible while browsing or managing Auto-DJ) -->
+      <WidgetGroup>
+        <ObjectName>RX3LibraryDecks</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,98f</Size>
+        <Children>
+          <Template src="skin:rx3_library_deck.xml"><SetVariable name="channel">1</SetVariable></Template>
+          <Template src="skin:rx3_library_deck.xml"><SetVariable name="channel">2</SetVariable></Template>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

@@ -1,0 +1,1678 @@
+/* ==========================================================================
+   XDJ_RX3 — Standalone Pioneer XDJ-RX3 Inspired Skin for Mixxx 2.7
+   Palette adapted from NauticMixxx (GPL v3):
+     Canvas:       #000000
+     Card / Meta:  #181818
+     Bezel / Bar:  #202020
+     Header:       #303030
+     Teal Rail:    #00839E
+     Cyan Active:  #007CE0 / #0098F6
+     Orange Master:#F87020
+     Tempo Red:    #F84418
+     Play Green:   #6EE128
+     Cue Amber:    #EB870F
+     Slip / Rec:   #D73535
+   ========================================================================== */
+
+#Mixxx {
+  background-color: #000000;
+  color: #e5e6ea;
+}
+
+* {
+  font-family: "Helvetica Neue", "Segoe UI", "DejaVu Sans", "Arial", sans-serif;
+}
+
+QToolTip {
+  background-color: #181818;
+  color: #e5e6ea;
+  border: 1px solid #00839E;
+  padding: 3px 6px;
+}
+
+QMenu,
+WLibrarySidebar QMenu,
+WTrackTableViewHeader QMenu,
+WLibraryTextBrowser QMenu,
+WTrackMenu,
+WTrackMenu QMenu,
+QLineEdit QMenu,
+WCueMenuPopup,
+WCoverArtMenu,
+WEffectChainPresetButton QMenu {
+  background-color: #181818;
+  color: #e5e6ea;
+  border: 1px solid #3c3e40;
+}
+
+QMenu::item:selected,
+WTrackMenu::item:selected,
+WEffectChainPresetButton QMenu::item:selected {
+  background-color: #007CE0;
+  color: #ffffff;
+}
+
+QMenu::separator {
+  height: 1px;
+  background-color: #303030;
+  margin: 3px 6px;
+}
+
+#SkinContainer {
+  background-color: #000000;
+  padding: 4px 6px 6px 6px;
+}
+
+/* ==========================================================================
+   Generic Widget Defaults
+   ========================================================================== */
+
+WLabel,
+WTrackProperty,
+WKey,
+WNumber,
+WNumberPos,
+WNumberRate,
+WRateRange,
+WTime,
+WRecordingDuration {
+  background-color: transparent;
+  color: #e5e6ea;
+  border: 0;
+}
+
+WPushButton {
+  color: #d8dce0;
+  background-color: #202020;
+  border: 1px solid #383838;
+  border-radius: 0px;
+  outline: none;
+  font-weight: normal;
+}
+
+WPushButton:hover {
+  border: 1px solid #666666;
+  color: #ffffff;
+}
+
+WPushButton[displayValue="1"] {
+  color: #ffffff;
+  background-color: #007CE0;
+  border: 1px solid #0098F6;
+}
+
+/* ==========================================================================
+   Top Bar (View Tabs + Always-Accessible Auto-DJ Bar + Status)
+   ========================================================================== */
+
+#RX3TopbarWrapper {
+  background-color: #000000;
+  padding-bottom: 4px;
+}
+
+#RX3Topbar {
+  background-color: #202020;
+  border-bottom: 1px solid #343434;
+  padding: 0 6px;
+  qproperty-layoutSpacing: 8;
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+
+#RX3NavTabs {
+  background-color: transparent;
+  qproperty-layoutSpacing: 3;
+}
+
+#RX3NavTab {
+  background-color: #181818;
+  color: #9b9e99;
+  border: 1px solid #383838;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+#RX3NavTab:hover {
+  color: #ffffff;
+  border-color: #666666;
+}
+
+#RX3NavTab[displayValue="1"] {
+  background-color: #9b9e99;
+  color: #101010;
+  border: 1px solid #c4c8c2;
+}
+
+#RX3TopbarDivider {
+  background-color: #3c3e40;
+}
+
+/* Auto-DJ Quick Control Strip */
+#RX3AutoDjBar {
+  background-color: #181818;
+  border: 1px solid #343434;
+  padding: 0 4px;
+  qproperty-layoutSpacing: 4;
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+
+#RX3AutoDjBar[highlight="1"] {
+  border: 1px solid #F87020;
+  background-color: #24180c;
+}
+
+#RX3AutoDjToggle {
+  background-color: #252525;
+  color: #d8dce0;
+  border: 1px solid #444444;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#RX3AutoDjToggle[displayValue="1"] {
+  background-color: #F87020;
+  color: #000000;
+  border: 1px solid #ff944d;
+  font-weight: bold;
+}
+
+#RX3AutoDjAction {
+  background-color: #202020;
+  color: #c8ccd0;
+  border: 1px solid #3c3e40;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#RX3AutoDjAction:hover {
+  border-color: #F87020;
+  color: #ffffff;
+}
+
+#RX3AutoDjAction:pressed {
+  background-color: #F87020;
+  color: #000000;
+}
+
+#RX3TopbarGap {
+  background-color: transparent;
+}
+
+/* Topbar Right Status: Recording, Latency, Clock */
+#RX3TopbarStatus {
+  background-color: transparent;
+  qproperty-layoutSpacing: 8;
+  qproperty-layoutAlignment: 'AlignRight | AlignVCenter';
+}
+
+#RX3RecBox {
+  background-color: #181818;
+  border: 1px solid #383838;
+}
+
+#RX3RecButton {
+  background-color: transparent;
+  border: 0;
+}
+
+#RX3RecButton[displayValue="2"] {
+  background-color: #4a1212;
+  border: 1px solid #d73535;
+}
+
+#RX3RecLabelRow {
+  background-color: transparent;
+  qproperty-layoutSpacing: 2;
+}
+
+#RX3RecordDot {
+  color: #666666;
+  font-size: 11px;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3RecordDot[highlight="1"],
+#RX3RecordDot[highlight="2"] {
+  color: #d73535;
+}
+
+#RX3RecDuration {
+  color: #c8ccd0;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#RX3RecDuration[highlight="2"] {
+  color: #ffffff;
+}
+
+#RX3LatencyBox {
+  background-color: #181818;
+  border: 1px solid #343434;
+  padding: 2px 3px;
+  qproperty-layoutSpacing: 2;
+}
+
+#RX3LatencyBox[highlight="1"] {
+  border: 1px solid #d73535;
+}
+
+#RX3LatencyLabel {
+  font-size: 9px;
+  color: #8a8f94;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3Clock {
+  color: #e5e6ea;
+  font-size: 13px;
+  font-weight: normal;
+  background-color: #181818;
+  border: 1px solid #343434;
+  qproperty-alignment: 'AlignCenter';
+}
+
+/* ==========================================================================
+   PERFORMANCE View — Waveforms & Left Deck Info Rail
+   ========================================================================== */
+
+#Overview,
+#RX3PerformanceArea,
+#Waveforms,
+#WaveformsContent,
+#WaveformSignals,
+#WaveformSignalContent,
+#Waveform_Channel1,
+#Waveform_Channel2,
+#WaveformViewport1,
+#WaveformViewport2,
+#WaveformEmptySpace1,
+#WaveformEmptySpace2,
+#RX3WaveformRightGap {
+  background-color: #000000;
+  border: 0;
+}
+
+#RX3BgLogoContainer {
+  background-color: #000000;
+  qproperty-layoutAlignment: 'AlignCenter';
+}
+
+#RX3BgLogo {
+  image: url(skin:/images/rx3_empty_bg.svg);
+  background-color: transparent;
+}
+
+#WaveformDeckInfo {
+  background-color: #000000;
+  qproperty-layoutSpacing: 6;
+  margin-right: 6px;
+}
+
+#WaveformSignalContent {
+  qproperty-layoutSpacing: 6;
+}
+
+#WaveformInfo {
+  background-color: #181818;
+  border: 1px solid #2e2e2e;
+}
+
+#WaveformInfo[highlight="1"] {
+  border: 1px solid #e5e6ea;
+}
+
+#WaveformInfoDeckTitle {
+  background-color: #303030;
+  color: #e5e6ea;
+  font-size: 12px;
+  font-weight: bold;
+  padding-left: 10px;
+  border-bottom: 2px solid #00839E;
+  qproperty-alignment: 'AlignLeft | AlignVCenter';
+}
+
+#WaveformInfo_Data_Container {
+  background-color: #181818;
+  qproperty-layoutAlignment: 'AlignTop';
+}
+
+#WaveformInfo_Key_Container {
+  background-color: #1c1c1c;
+  border-bottom: 1px solid #2e2e2e;
+  padding: 0 8px;
+  qproperty-layoutSpacing: 6;
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+
+#WaveformInfoCaption {
+  color: #9ea4aa;
+  font-size: 13px;
+  min-width: 18px;
+  max-width: 18px;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#WaveformInfo_Key {
+  font-size: 18px;
+  color: #eeeeee;
+  qproperty-alignment: 'AlignLeft | AlignVCenter';
+}
+
+#WaveformInfoToggle {
+  background-color: #252525;
+  color: #8a8f94;
+  border: 1px solid #3c3e40;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#WaveformInfoToggle[displayValue="1"] {
+  background-color: #00839E;
+  color: #ffffff;
+  border: 1px solid #00a6c8;
+}
+
+#WaveformInfo_Flags_Container {
+  background-color: #181818;
+  border-bottom: 1px solid #2e2e2e;
+  padding: 3px 8px;
+  qproperty-layoutSpacing: 4;
+}
+
+#WaveformInfoFlagQuantize,
+#WaveformInfoFlagSlip {
+  background-color: #222222;
+  color: #888888;
+  border: 1px solid #383838;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#WaveformInfoFlagQuantize[displayValue="1"] {
+  background-color: #3b130a;
+  color: #F84418;
+  border: 1px solid #BF3413;
+}
+
+#WaveformInfoFlagSlip[displayValue="1"] {
+  background-color: #4a1212;
+  color: #ffffff;
+  border: 1px solid #d73535;
+}
+
+#WaveformInfo_Jump_Container {
+  background-color: #1c1c1c;
+  border-bottom: 1px solid #2e2e2e;
+  padding: 0 8px;
+  qproperty-layoutSpacing: 5;
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+
+#WaveformInfoJump {
+  font-size: 18px;
+  color: #eeeeee;
+  qproperty-alignment: 'AlignLeft | AlignVCenter';
+}
+
+#WaveformInfoJump[highlight="1"],
+#WaveformInfo_Jump_Container #WaveformInfoCaption[highlight="1"] {
+  color: #F87020;
+}
+
+#WaveformInfoLoopUnit {
+  font-size: 10px;
+  color: #9ea4aa;
+  qproperty-alignment: 'AlignLeft | AlignVCenter';
+}
+
+#WaveformInfo_Progress_Container {
+  background-color: #181818;
+  padding: 6px 8px;
+  qproperty-layoutAlignment: 'AlignVCenter';
+}
+
+#WaveformInfoProgress {
+  background-color: #34383b;
+}
+
+/* ==========================================================================
+   Right Side Panel — Beat FX, Zoom, Grid & Status/Beat FX Tabs
+   ========================================================================== */
+
+#SidePanel_Container,
+#SidePanelBody {
+  background-color: #000000;
+  border: 0;
+  qproperty-layoutSpacing: 0;
+}
+
+#RX3FxBezel {
+  background-color: #202020;
+  border: 1px solid #323232;
+  qproperty-layoutSpacing: 0;
+}
+
+#RX3BeatFxHeaderRow {
+  background-color: #303030;
+  padding-right: 4px;
+}
+
+#RX3BeatFxTitle {
+  background-color: #303030;
+  color: #e5e6ea;
+  font-size: 13px;
+  font-weight: bold;
+  padding-left: 8px;
+  qproperty-alignment: 'AlignLeft | AlignVCenter';
+}
+
+#RX3FxPresetButton {
+  background-color: #202020;
+  color: #d8dce0;
+  border: 1px solid #555555;
+  font-size: 11px;
+  padding: 0 4px;
+}
+
+#RX3FxPresetButton:hover {
+  border-color: #007CE0;
+}
+
+#RX3FxContent {
+  background-color: #202020;
+  padding: 6px 8px 8px 8px;
+  qproperty-layoutSpacing: 6;
+}
+
+#RX3BeatFxSelector,
+WEffectSelector#RX3BeatFxSelector {
+  background-color: #000000;
+  color: #eeeeee;
+  border: 1px solid #444444;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 2px 6px;
+}
+
+WEffectSelector QAbstractItemView {
+  background-color: #181818;
+  color: #e5e6ea;
+  selection-background-color: #007CE0;
+  selection-color: #ffffff;
+  border: 1px solid #444444;
+}
+
+#RX3BeatFxCaption {
+  color: #9ea4aa;
+  font-size: 10px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3FxAssignRow {
+  qproperty-layoutSpacing: 4;
+}
+
+#RX3FxAssignButton,
+#RX3FxMaster {
+  background-color: #000000;
+  color: #d8dce0;
+  border: 1px solid #444444;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#RX3FxAssignButton[displayValue="1"],
+#RX3FxMaster[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}
+
+#RX3BeatFxReadout {
+  background-color: #0e0e0e;
+  border: 1px solid #2e2e2e;
+  padding: 6px;
+  qproperty-layoutSpacing: 6;
+}
+
+#RX3FxOnButton {
+  background-color: #181818;
+  color: #b0b4b8;
+  border: 1px solid #444444;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#RX3FxOnButton[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}
+
+#RX3FxSliderBlock {
+  background-color: transparent;
+  qproperty-layoutSpacing: 2;
+}
+
+#RX3FxSliderLabel {
+  color: #9ea4aa;
+  font-size: 10px;
+  qproperty-alignment: 'AlignLeft | AlignVCenter';
+}
+
+#RX3ZoomControls {
+  background-color: #000000;
+  qproperty-layoutSpacing: 4;
+}
+
+#ZoomOutButton,
+#ZoomInButton {
+  background-color: #08090a;
+  color: #0098F6;
+  border: 1px solid #0098F6;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#ZoomOutButton:pressed,
+#ZoomInButton:pressed {
+  background-color: #007CE0;
+  color: #ffffff;
+}
+
+#GridButton {
+  background-color: #08090a;
+  color: #888888;
+  border: 1px solid #383838;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#GridButton[displayValue="1"] {
+  background-color: #0b2436;
+  color: #0098F6;
+  border: 1px solid #0098F6;
+}
+
+#RX3StatusTabs {
+  background-color: #000000;
+  border: 1px solid #777777;
+  padding: 2px;
+  qproperty-layoutSpacing: 2;
+}
+
+#RX3StatusTab {
+  background-color: #000000;
+  color: #888888;
+  border: 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#RX3StatusTab[displayValue="1"] {
+  background-color: #9b9e99;
+  color: #101010;
+}
+
+/* ==========================================================================
+   Performance Mode Strip (Pads, Grid Tools & 3-Slot Beat FX Strip)
+   ========================================================================== */
+
+#RX3ModeStripContainer {
+  background-color: #000000;
+  padding-top: 6px;
+}
+
+#RX3ModeStripStack,
+#RX3ModeStripPage,
+#RX3StatusStrip,
+#RX3StatusDeckWide,
+#RX3PerformanceToolsStack,
+#RX3PadModeStack,
+#RX3ModePage,
+#RX3GridTools {
+  background-color: #000000;
+  border: 0;
+}
+
+#RX3StatusStrip {
+  qproperty-layoutSpacing: 14;
+}
+
+#RX3PadModeTabRow {
+  background-color: #000000;
+  qproperty-layoutSpacing: 3;
+  margin-bottom: 4px;
+}
+
+#RX3PadModeTab {
+  background-color: #161616;
+  color: #8a8f94;
+  border: 0;
+  border-bottom: 1px solid #2c2c2c;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#RX3PadModeTab:hover {
+  color: #ffffff;
+}
+
+#RX3PadModeTab[displayValue="1"] {
+  background-color: #202020;
+  color: #ffffff;
+  border-bottom: 2px solid #00839E;
+}
+
+#RX3ModeTitle {
+  color: #0098F6;
+  font-size: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #00839E;
+  margin-bottom: 4px;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3ModePadRow,
+#RX3GridToolRow {
+  background-color: #000000;
+  qproperty-layoutSpacing: 5;
+}
+
+#RX3ModeRowGap {
+  background-color: #000000;
+}
+
+/* Hot Cue Pads */
+#RX3StatusHotcuePad {
+  background-color: #252525;
+  color: #9ea4aa;
+  border: 1px solid #383838;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#RX3StatusHotcuePad[displayValue="1"],
+#RX3StatusHotcuePad[displayValue="2"] {
+  border: 1px solid #ffffff;
+  color: #111111;
+}
+
+#RX3StatusHotcuePad[dark="true"] {
+  color: #ffffff;
+}
+
+/* Loop, Slip Loop, Beat Jump & Grid Tool Pads */
+#RX3LoopPad,
+#RX3SlipLoopPad,
+#RX3JumpPad,
+#RX3GridTool,
+#RX3GridToolLock {
+  background-color: #252525;
+  color: #e5e6ea;
+  border: 1px solid #383838;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#RX3LoopPad:hover,
+#RX3SlipLoopPad:hover,
+#RX3JumpPad:hover,
+#RX3GridTool:hover,
+#RX3GridToolLock:hover {
+  border-color: #666666;
+}
+
+#RX3LoopPad[displayValue="1"] {
+  background-color: #F87020;
+  color: #000000;
+  border: 1px solid #ff9c54;
+}
+
+#RX3SlipLoopPad[displayValue="1"] {
+  background-color: #d73535;
+  color: #ffffff;
+  border: 1px solid #ff6666;
+}
+
+#RX3JumpPad:pressed,
+#RX3GridTool:pressed {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}
+
+#RX3GridToolLock[displayValue="1"] {
+  background-color: #F84418;
+  color: #000000;
+  border: 1px solid #ff724f;
+}
+
+/* 3-Slot Beat FX Strip */
+#RX3BeatStrip {
+  background-color: #202020;
+  border-top: 1px solid #444444;
+  border-bottom: 1px solid #444444;
+  padding: 6px 8px;
+  qproperty-layoutSpacing: 10;
+}
+
+#RX3FxSlotCard {
+  background-color: #141414;
+  border: 1px solid #343434;
+  padding: 4px 6px;
+  qproperty-layoutSpacing: 5;
+}
+
+#RX3FxSlotHeader {
+  qproperty-layoutSpacing: 4;
+}
+
+#RX3FxSlotToggle {
+  background-color: #252525;
+  color: #9ea4aa;
+  border: 1px solid #444444;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#RX3FxSlotToggle[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}
+
+#RX3BankSlot,
+WEffectSelector#RX3BankSlot {
+  background-color: #000000;
+  color: #eeeeee;
+  border: 1px solid #444444;
+  font-size: 12px;
+  padding: 0 4px;
+}
+
+#RX3FxStripUtils {
+  background-color: transparent;
+  qproperty-layoutSpacing: 6;
+  qproperty-layoutAlignment: 'AlignVCenter';
+}
+
+#RX3FxUtilButton {
+  background-color: #141414;
+  color: #c8ccd0;
+  border: 1px solid #444444;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#RX3FxUtilButton[displayValue="1"] {
+  background-color: #F87020;
+  color: #000000;
+  border: 1px solid #ff944d;
+}
+
+/* ==========================================================================
+   Bottom Compact RX3 Deck Cards (PERFORMANCE Tab)
+   ========================================================================== */
+
+#Decks {
+  background-color: #000000;
+  padding-top: 6px;
+  qproperty-layoutSpacing: 14;
+}
+
+#Deck {
+  background-color: #000000;
+  border: 1px solid #2b2b2b;
+  border-top: 2px solid #00839E;
+}
+
+#Deck[highlight="1"] {
+  border: 1px solid #e5e6ea;
+  border-top: 2px solid #00a6c8;
+}
+
+#DeckHeader {
+  background-color: #202020;
+  padding-right: 6px;
+  qproperty-layoutSpacing: 4;
+}
+
+#DeckNumBadge1,
+#DeckNumBadge2 {
+  background-color: #181818;
+  border-right: 1px solid #323232;
+}
+
+#DeckNumBadgeWord {
+  color: #9ea4aa;
+  font-size: 10px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#DeckNumBadgeNum {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#DeckTitleNote {
+  color: #00839E;
+  font-size: 20px;
+  margin-left: 6px;
+}
+
+#DeckTitle {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: normal;
+  padding: 0 4px;
+}
+
+/* Compact Deck Transport Controls */
+#DeckTransportCluster {
+  background-color: transparent;
+  qproperty-layoutSpacing: 4;
+  qproperty-layoutAlignment: 'AlignRight | AlignVCenter';
+}
+
+#PlayDeck {
+  background-color: #181818;
+  color: #6EE128;
+  border: 1px solid #2d5914;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#PlayDeck:hover {
+  border-color: #6EE128;
+}
+
+#PlayDeck[displayValue="1"] {
+  background-color: #6EE128;
+  color: #000000;
+  border: 1px solid #9cf068;
+}
+
+#CueDeck {
+  background-color: #181818;
+  color: #EB870F;
+  border: 1px solid #6b3d07;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#CueDeck:hover {
+  border-color: #EB870F;
+}
+
+#CueDeck[displayValue="1"] {
+  background-color: #EB870F;
+  color: #000000;
+  border: 1px solid #ffb04d;
+}
+
+#SyncDeck {
+  background-color: #181818;
+  color: #c8ccd0;
+  border: 1px solid #444444;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#SyncDeck[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}
+
+#SyncDeck[highlight="1"] {
+  background-color: #F87020;
+  color: #000000;
+  border: 1px solid #ff9c54;
+}
+
+#DeckEjectButton {
+  background-color: #181818;
+  color: #9ea4aa;
+  border: 1px solid #383838;
+  font-size: 12px;
+}
+
+#DeckEjectButton:hover {
+  color: #ffffff;
+  border-color: #666666;
+}
+
+/* Deck Metadata Left Column */
+#DeckInfo,
+#DeckReadoutArea,
+#DeckReadoutRow {
+  background-color: #000000;
+}
+
+#TrackNoCol {
+  background-color: #080808;
+  border-right: 1px solid #1e1e1e;
+  padding: 6px 4px 4px 4px;
+  qproperty-layoutSpacing: 5;
+  qproperty-layoutAlignment: 'AlignTop | AlignHCenter';
+}
+
+#TrackNoCaption {
+  color: #8a8f94;
+  font-size: 10px;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#TrackNoValue {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 300;
+  min-height: 24px;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#DeckFlagButton,
+#DeckQuantizeButton {
+  background-color: #181818;
+  color: #888888;
+  border: 1px solid #343434;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+#DeckFlagButton[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}
+
+#DeckQuantizeButton[displayValue="1"] {
+  background-color: #3b130a;
+  color: #F84418;
+  border: 1px solid #BF3413;
+}
+
+/* Track Time Readout */
+#TrackTimeContainer {
+  padding: 6px 6px 0 10px;
+}
+
+#DeckTrackTimeTitle {
+  qproperty-layoutSpacing: 4;
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+
+#TimeLabelRemain,
+#TimeLabelTime,
+#TimeLabelSlash {
+  color: #666666;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#TimeLabelRemain[highlight="1"],
+#TimeLabelTime[highlight="1"] {
+  color: #ffffff;
+}
+
+#DeckTrackTimeWrapper {
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+
+#DeckTrackTime {
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 300;
+}
+
+/* Tempo Panel */
+#DeckTempoPanel {
+  padding: 6px 6px 2px 4px;
+  qproperty-layoutSpacing: 2;
+}
+
+#DeckTempoRow {
+  qproperty-layoutSpacing: 6;
+  qproperty-layoutAlignment: 'AlignCenter';
+}
+
+#DeckTempoCaption {
+  color: #9ea4aa;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#RateRangeBadge {
+  background-color: #18FC00;
+  padding: 0 3px;
+  qproperty-layoutAlignment: 'AlignCenter';
+}
+
+#RateDisplay,
+#RateRangeSuffix {
+  background-color: transparent;
+  color: #000000;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#DeckTempoPercentRow {
+  qproperty-layoutAlignment: 'AlignCenter';
+}
+
+#DeckTempoPercent {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 300;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#DeckTempoNudgeRow {
+  qproperty-layoutSpacing: 3;
+}
+
+#DeckTempoNudge {
+  background-color: #181818;
+  color: #c8ccd0;
+  border: 1px solid #343434;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#DeckTempoNudge:pressed {
+  background-color: #007CE0;
+  color: #ffffff;
+}
+
+/* BPM / MASTER Box */
+#DeckHeaderBpm {
+  background-color: #000000;
+  border: 1px solid #dddddd;
+  margin: 6px 8px 6px 4px;
+}
+
+#DeckHeaderBpm[highlight="1"] {
+  border: 1px solid #F87020;
+}
+
+#DeckHeaderBpmTitleRow {
+  background-color: #101010;
+}
+
+#DeckHeaderBpmTitle {
+  color: #d8dce0;
+  font-size: 10px;
+  padding-left: 4px;
+  min-width: 28px;
+}
+
+#BpmMaster {
+  background-color: transparent;
+  color: transparent;
+  font-size: 10px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#BpmMaster[highlight="1"] {
+  background-color: #F87020;
+  color: #000000;
+}
+
+#DeckHeaderBpmValue {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 300;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#DeckHeaderBpmValue[highlight="1"] {
+  color: #F87020;
+}
+
+#DeckBpmEditor {
+  background-color: transparent;
+}
+
+/* Deck Overview Waveform */
+#DeckOverviewContainer {
+  padding: 0 8px 4px 6px;
+}
+
+#DeckOverview {
+  background-color: #000000;
+  border-top: 1px solid #2a2a2a;
+}
+
+/* ==========================================================================
+   BROWSE View — Standard Mixxx 2.7 Library & Auto-DJ (DlgAutoDJ)
+   ========================================================================== */
+
+#RX3LibraryPage,
+#LibraryContainer {
+  background-color: #000000;
+}
+
+#LibSidebarContainer {
+  background-color: #101010;
+  border-right: 1px solid #2b2b2b;
+  padding: 4px;
+  qproperty-layoutSpacing: 4;
+}
+
+#SearchRow {
+  qproperty-layoutSpacing: 3;
+}
+
+#LibToggleBtn {
+  background-color: #1c1c1c;
+  color: #8a8f94;
+  border: 1px solid #383838;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+#LibToggleBtn[displayValue="1"] {
+  background-color: #00839E;
+  color: #ffffff;
+  border: 1px solid #00a6c8;
+}
+
+/* Preview Deck inside Browse Sidebar */
+#PreviewDeck {
+  background-color: #181818;
+  border: 1px solid #323232;
+  padding: 3px;
+  qproperty-layoutSpacing: 4;
+}
+
+#PreviewTitle {
+  color: #e5e6ea;
+  font-size: 11px;
+  padding-left: 2px;
+}
+
+#PreviewLabel {
+  color: #6f767c;
+  font-size: 10px;
+  font-weight: bold;
+  padding-left: 2px;
+}
+
+#PreviewEject {
+  background-color: #202020;
+  color: #9ea4aa;
+  border: 1px solid #383838;
+  font-size: 10px;
+}
+
+#PlayPreview {
+  background-color: #202020;
+  color: #6EE128;
+  border: 1px solid #383838;
+  font-size: 13px;
+}
+
+#PlayPreview[displayValue="1"] {
+  background-color: #6EE128;
+  color: #000000;
+}
+
+/* Search Box */
+WSearchLineEdit {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  border: 1px solid #3c3e40;
+  padding: 2px 6px;
+  selection-background-color: #007CE0;
+  selection-color: #ffffff;
+}
+
+WSearchLineEdit:focus {
+  border: 1px solid #007CE0;
+  background-color: #242424;
+}
+
+WSearchLineEdit QAbstractScrollArea {
+  background-color: #181818;
+  color: #e5e6ea;
+  border: 1px solid #3c3e40;
+}
+
+/* Library Sidebar Tree */
+WLibrarySidebar {
+  background-color: #121212;
+  color: #d8dce0;
+  border: 1px solid #282828;
+  outline: 0;
+  show-decoration-selected: 1;
+}
+
+WLibrarySidebar::item {
+  padding: 3px 4px;
+}
+
+WLibrarySidebar::item:selected {
+  background-color: #007CE0;
+  color: #ffffff;
+}
+
+WLibrarySidebar::item:hover:!selected {
+  background-color: #202020;
+}
+
+#LibraryCoverArtBox {
+  background-color: #121212;
+  border: 1px solid #282828;
+  padding: 4px;
+}
+
+/* Library Track Table & Headers */
+WLibrary,
+WLibraryTextBrowser,
+WTrackTableView {
+  background-color: #080808;
+  alternate-background-color: #141414;
+  color: #e5e6ea;
+  border: 0;
+  gridline-color: #1c1c1c;
+  selection-background-color: #007CE0;
+  selection-color: #ffffff;
+}
+
+WTrackTableViewHeader,
+WTrackTableViewHeader::section {
+  background-color: #242424;
+  color: #c8ccd0;
+  border: 0;
+  border-right: 1px solid #101010;
+  border-bottom: 1px solid #00839E;
+  padding: 3px 6px;
+  font-weight: bold;
+}
+
+/* Library Feature Controls & DlgAutoDJ Controls */
+#LibraryFeatureControls {
+  background-color: #181818;
+  border-bottom: 1px solid #2e2e2e;
+  padding: 3px 6px;
+}
+
+#LibraryFeatureControls QPushButton {
+  background-color: #242424;
+  color: #e5e6ea;
+  border: 1px solid #444444;
+  border-radius: 0px;
+  padding: 3px 8px;
+  min-height: 22px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#LibraryFeatureControls QPushButton:hover {
+  border-color: #0098F6;
+  color: #ffffff;
+}
+
+#LibraryFeatureControls QPushButton:checked {
+  background-color: #007CE0;
+  color: #ffffff;
+  border-color: #35a0ff;
+}
+
+#LibraryFeatureControls QPushButton:disabled {
+  background-color: #141414;
+  color: #555555;
+  border-color: #282828;
+}
+
+/* DlgAutoDJ-specific RX3 Highlights */
+#DlgAutoDJ #LibraryFeatureControls QPushButton#pushButtonAutoDJ:checked {
+  background-color: #F87020;
+  color: #000000;
+  border: 1px solid #ff9c54;
+}
+
+#DlgAutoDJ #LibraryFeatureControls QPushButton#pushButtonFadeNow:hover {
+  border-color: #F87020;
+}
+
+#LibraryFeatureControls QComboBox,
+#fadeModeCombobox {
+  background-color: #202020;
+  color: #e5e6ea;
+  border: 1px solid #444444;
+  padding: 2px 6px;
+  min-height: 22px;
+}
+
+#fadeModeCombobox QAbstractItemView {
+  background-color: #181818;
+  color: #e5e6ea;
+  selection-background-color: #007CE0;
+  selection-color: #ffffff;
+}
+
+#LibraryFeatureControls QSpinBox,
+#spinBoxTransition {
+  background-color: #202020;
+  color: #ffffff;
+  border: 1px solid #444444;
+  padding: 2px 4px;
+  min-height: 22px;
+}
+
+#LibraryFeatureControls QLabel,
+#LibraryFeatureControls QRadioButton {
+  background-color: transparent;
+  color: #d8dce0;
+}
+
+QLabel#labelSelectionInfo {
+  color: #9ea4aa;
+  margin-left: 6px;
+}
+
+/* Splitters & Scrollbars */
+QSplitter::handle {
+  background-color: #2a2a2a;
+}
+
+QSplitter::handle:horizontal {
+  width: 3px;
+}
+
+QSplitter::handle:vertical {
+  height: 3px;
+}
+
+QSplitter::handle:hover {
+  background-color: #00839E;
+}
+
+QScrollBar:vertical {
+  background-color: #0a0a0a;
+  width: 8px;
+  margin: 0;
+}
+
+QScrollBar::handle:vertical {
+  background-color: #444444;
+  min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+  background-color: #00839E;
+}
+
+QScrollBar:horizontal {
+  background-color: #0a0a0a;
+  height: 8px;
+  margin: 0;
+}
+
+QScrollBar::handle:horizontal {
+  background-color: #444444;
+  min-width: 24px;
+}
+
+QScrollBar::handle:horizontal:hover {
+  background-color: #00839E;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+  width: 0;
+  height: 0;
+}
+
+/* Compact Browse-View Bottom Decks */
+#RX3LibraryDecks {
+  background-color: #000000;
+  border-top: 2px solid #00839E;
+  padding: 4px 4px 2px 4px;
+  qproperty-layoutSpacing: 12;
+}
+
+#RX3LibraryDeck {
+  background-color: #000000;
+  border: 1px solid #2c2c2c;
+}
+
+#RX3LibraryDeck[highlight="1"] {
+  border: 1px solid #e5e6ea;
+}
+
+#RX3LibraryDeckHeader {
+  background-color: #202020;
+  padding-right: 4px;
+  qproperty-layoutSpacing: 4;
+}
+
+#RX3LibraryDeckNumber {
+  background-color: #181818;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3LibraryDeckTitle {
+  color: #e5e6ea;
+  font-size: 12px;
+  padding-left: 4px;
+}
+
+#MiniPlayDeck {
+  background-color: #181818;
+  color: #6EE128;
+  border: 1px solid #2d5914;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#MiniPlayDeck[displayValue="1"] {
+  background-color: #6EE128;
+  color: #000000;
+}
+
+#MiniCueDeck {
+  background-color: #181818;
+  color: #EB870F;
+  border: 1px solid #6b3d07;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#MiniCueDeck[displayValue="1"] {
+  background-color: #EB870F;
+  color: #000000;
+}
+
+#MiniSyncDeck {
+  background-color: #181818;
+  color: #c8ccd0;
+  border: 1px solid #444444;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#MiniSyncDeck[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+}
+
+#MiniSyncDeck[highlight="1"] {
+  background-color: #F87020;
+  color: #000000;
+}
+
+#RX3LibraryDeckBody,
+#RX3LibraryDeckTimeBox {
+  background-color: #000000;
+}
+
+#RX3LibraryDeckTimeCaption,
+#RX3LibraryDeckBpmCaption {
+  color: #9ea4aa;
+  font-size: 9px;
+  padding-left: 4px;
+}
+
+#RX3LibraryDeckTime {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 300;
+  padding: 0 4px;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3LibraryDeckOverview {
+  background-color: #050607;
+}
+
+#RX3LibraryDeckBpmBox1,
+#RX3LibraryDeckBpmBox2 {
+  background-color: #000000;
+  border: 1px solid #dddddd;
+  margin: 3px 4px;
+}
+
+#RX3LibraryDeckBpmBox1[highlight="1"],
+#RX3LibraryDeckBpmBox2[highlight="1"] {
+  border: 1px solid #F87020;
+}
+
+#RX3LibraryMaster {
+  color: transparent;
+  background-color: transparent;
+  font-size: 9px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3LibraryMaster[highlight="1"] {
+  background-color: #F87020;
+  color: #000000;
+}
+
+#RX3LibraryDeckBpm1,
+#RX3LibraryDeckBpm2 {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 300;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#RX3LibraryDeckBpm1[highlight="1"],
+#RX3LibraryDeckBpm2[highlight="1"] {
+  color: #F87020;
+}
+
+/* ==========================================================================
+   SAMPLERS View (16 Samplers — Bank A & Bank B)
+   ========================================================================== */
+
+#Samplers {
+  background-color: #000000;
+  padding: 8px 4px;
+  qproperty-layoutSpacing: 16;
+}
+
+#SamplersDeck1,
+#SamplersDeck2 {
+  background-color: #0a0a0a;
+  border: 1px solid #2b2b2b;
+  border-top: 2px solid #00839E;
+  padding: 8px;
+  qproperty-layoutSpacing: 8;
+}
+
+#SamplersBankTitle {
+  background-color: #202020;
+  color: #e5e6ea;
+  font-size: 12px;
+  font-weight: bold;
+  padding-left: 8px;
+  qproperty-alignment: 'AlignLeft | AlignVCenter';
+}
+
+#SamplersDeck1Row1,
+#SamplersDeck1Row2,
+#SamplersDeck2Row1,
+#SamplersDeck2Row2 {
+  qproperty-layoutSpacing: 8;
+}
+
+#SamplerWrapper {
+  background-color: #161616;
+  border: 1px solid #323232;
+  padding: 4px;
+  qproperty-layoutSpacing: 4;
+}
+
+#SamplerHeaderRow {
+  qproperty-layoutSpacing: 4;
+}
+
+#SamplerIndex {
+  background-color: #242424;
+  color: #0098F6;
+  font-size: 10px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignCenter';
+}
+
+#Sampler_Info {
+  color: #d8dce0;
+  font-size: 11px;
+}
+
+#SamplerEject {
+  background-color: #202020;
+  color: #8a8f94;
+  border: 1px solid #383838;
+  font-size: 10px;
+}
+
+#SamplerPad {
+  background-color: #222222;
+  color: #e5e6ea;
+  border: 1px solid #444444;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+#SamplerPad:hover {
+  border-color: #0098F6;
+}
+
+#SamplerPad[displayValue="1"] {
+  background-color: #6EE128;
+  color: #000000;
+  border: 1px solid #9cf068;
+}
+
+#SamplerFooterRow {
+  qproperty-layoutSpacing: 3;
+}
+
+#SamplerFooterBtn {
+  background-color: #1c1c1c;
+  color: #8a8f94;
+  border: 1px solid #343434;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+#SamplerFooterBtn[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}

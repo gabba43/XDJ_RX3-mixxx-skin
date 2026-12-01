@@ -1,0 +1,32 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>RX3ModePage</ObjectName>
+    <Layout>vertical</Layout>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>RX3ModePadRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,28f</Size>
+        <Children>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p1"/></SetVariable><SetVariable name="label"><Variable name="l1"/></SetVariable></Template>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p2"/></SetVariable><SetVariable name="label"><Variable name="l2"/></SetVariable></Template>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p3"/></SetVariable><SetVariable name="label"><Variable name="l3"/></SetVariable></Template>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p4"/></SetVariable><SetVariable name="label"><Variable name="l4"/></SetVariable></Template>
+        </Children>
+      </WidgetGroup>
+      <WidgetGroup><ObjectName>RX3ModeRowGap</ObjectName><Size>0me,4f</Size></WidgetGroup>
+      <WidgetGroup>
+        <ObjectName>RX3ModePadRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,28f</Size>
+        <Children>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p5"/></SetVariable><SetVariable name="label"><Variable name="l5"/></SetVariable></Template>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p6"/></SetVariable><SetVariable name="label"><Variable name="l6"/></SetVariable></Template>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p7"/></SetVariable><SetVariable name="label"><Variable name="l7"/></SetVariable></Template>
+          <Template src="skin:rx3_loop_pad.xml"><SetVariable name="size"><Variable name="p8"/></SetVariable><SetVariable name="label"><Variable name="l8"/></SetVariable></Template>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

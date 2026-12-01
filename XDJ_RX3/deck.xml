@@ -1,0 +1,492 @@
+<!DOCTYPE template>
+<Template>
+  <TrackWidgetGroup>
+    <ObjectName>Deck</ObjectName>
+    <Group>[Channel<Variable name="channel"/>]</Group>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Connection>
+      <ConfigKey>[Channel<Variable name="channel"/>],play_indicator</ConfigKey>
+      <BindProperty>highlight</BindProperty>
+    </Connection>
+    <Children>
+      <!-- RX3 title rail: deck badge, track title/artist, eject, and compact transport -->
+      <WidgetGroup>
+        <ObjectName>DeckHeader</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,48f</Size>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>DeckNumBadge<Variable name="channel"/></ObjectName>
+            <Layout>vertical</Layout>
+            <Size>76f,46f</Size>
+            <SizePolicy>f,f</SizePolicy>
+            <Children>
+              <Label>
+                <ObjectName>DeckNumBadgeWord</ObjectName>
+                <Text>DECK</Text>
+                <Size>76f,16f</Size>
+              </Label>
+              <Label>
+                <ObjectName>DeckNumBadgeNum</ObjectName>
+                <Text><Variable name="channel"/></Text>
+                <Size>76f,28f</Size>
+              </Label>
+            </Children>
+          </WidgetGroup>
+
+          <Label>
+            <ObjectName>DeckTitleNote</ObjectName>
+            <Text>&#9834;</Text>
+          </Label>
+
+          <TrackProperty>
+            <ObjectName>DeckTitle</ObjectName>
+            <TooltipId>text</TooltipId>
+            <SizePolicy>me,me</SizePolicy>
+            <Property>titleInfo</Property>
+            <Group>[Channel<Variable name="channel"/>]</Group>
+            <Elide>right</Elide>
+          </TrackProperty>
+
+          <!-- Compact Transport Controls (Play / Cue / Sync / Eject) -->
+          <WidgetGroup>
+            <ObjectName>DeckTransportCluster</ObjectName>
+            <Layout>horizontal</Layout>
+            <SizePolicy>min,f</SizePolicy>
+            <Children>
+              <PlayButton>
+                <TooltipId>play_cue_set</TooltipId>
+                <ObjectName>PlayDeck</ObjectName>
+                <Group>[Channel<Variable name="channel"/>]</Group>
+                <Size>52f,30f</Size>
+                <NumberStates>2</NumberStates>
+                <RightClickIsPushButton>true</RightClickIsPushButton>
+                <State><Number>0</Number><Text>PLAY</Text></State>
+                <State><Number>1</Number><Text>PLAY</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],play</ConfigKey>
+                  <ButtonState>LeftButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],cue_set</ConfigKey>
+                  <ButtonState>RightButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],play_indicator</ConfigKey>
+                  <ConnectValueFromWidget>false</ConnectValueFromWidget>
+                </Connection>
+              </PlayButton>
+
+              <CueButton>
+                <TooltipId>cue_default_cue_gotoandstop</TooltipId>
+                <ObjectName>CueDeck</ObjectName>
+                <Group>[Channel<Variable name="channel"/>]</Group>
+                <Size>46f,30f</Size>
+                <NumberStates>2</NumberStates>
+                <RightClickIsPushButton>true</RightClickIsPushButton>
+                <State><Number>0</Number><Text>CUE</Text></State>
+                <State><Number>1</Number><Text>CUE</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],cue_default</ConfigKey>
+                  <ButtonState>LeftButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],cue_gotoandstop</ConfigKey>
+                  <ButtonState>RightButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],cue_indicator</ConfigKey>
+                  <ConnectValueFromWidget>false</ConnectValueFromWidget>
+                </Connection>
+              </CueButton>
+
+              <PushButton>
+                <TooltipId>sync_enabled</TooltipId>
+                <ObjectName>SyncDeck</ObjectName>
+                <Size>50f,30f</Size>
+                <NumberStates>2</NumberStates>
+                <RightClickIsPushButton>true</RightClickIsPushButton>
+                <State><Number>0</Number><Text>SYNC</Text></State>
+                <State><Number>1</Number><Text>SYNC</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],sync_enabled</ConfigKey>
+                  <ButtonState>LeftButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],sync_leader</ConfigKey>
+                  <ButtonState>RightButton</ButtonState>
+                </Connection>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],sync_leader</ConfigKey>
+                  <BindProperty>highlight</BindProperty>
+                </Connection>
+              </PushButton>
+
+              <PushButton>
+                <TooltipId>eject</TooltipId>
+                <ObjectName>DeckEjectButton</ObjectName>
+                <Size>26f,30f</Size>
+                <NumberStates>1</NumberStates>
+                <State><Number>0</Number><Text>&#9167;</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],eject</ConfigKey>
+                  <ConnectValueToWidget>false</ConnectValueToWidget>
+                </Connection>
+              </PushButton>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Lower RX3 card: Metadata rail + Readout row + Overview waveform -->
+      <WidgetGroup>
+        <ObjectName>DeckInfo</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,0me</Size>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>TrackNoCol</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>76f,0me</Size>
+            <Children>
+              <Label>
+                <ObjectName>TrackNoCaption</ObjectName>
+                <Text>TRACK</Text>
+              </Label>
+              <TrackProperty>
+                <ObjectName>TrackNoValue</ObjectName>
+                <Property>trackNumber</Property>
+                <Group>[Channel<Variable name="channel"/>]</Group>
+                <Elide>right</Elide>
+              </TrackProperty>
+              <PushButton>
+                <TooltipId>repeat</TooltipId>
+                <ObjectName>DeckFlagButton</ObjectName>
+                <Size>68f,20f</Size>
+                <NumberStates>2</NumberStates>
+                <State><Number>0</Number><Text>REPEAT</Text></State>
+                <State><Number>1</Number><Text>REPEAT</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],repeat</ConfigKey>
+                </Connection>
+              </PushButton>
+              <PushButton>
+                <TooltipId>quantize</TooltipId>
+                <ObjectName>DeckQuantizeButton</ObjectName>
+                <Size>68f,20f</Size>
+                <NumberStates>2</NumberStates>
+                <State><Number>0</Number><Text>QUANTIZE</Text></State>
+                <State><Number>1</Number><Text>QUANTIZE</Text></State>
+                <Connection>
+                  <ConfigKey>[Channel<Variable name="channel"/>],quantize</ConfigKey>
+                </Connection>
+              </PushButton>
+              <WidgetGroup><Size>0me,0me</Size></WidgetGroup>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>DeckReadoutArea</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>0me,0me</Size>
+            <Children>
+              <WidgetGroup>
+                <ObjectName>DeckReadoutRow</ObjectName>
+                <Layout>horizontal</Layout>
+                <Size>0me,80f</Size>
+                <Children>
+                  <!-- Track Time (Click to toggle Remain / Elapsed) -->
+                  <WidgetGroup>
+                    <ObjectName>TrackTimeContainer</ObjectName>
+                    <Layout>vertical</Layout>
+                    <Size>0me,0me</Size>
+                    <Children>
+                      <WidgetGroup>
+                        <ObjectName>DeckTrackTimeTitle</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,18f</Size>
+                        <Children>
+                          <Label>
+                            <ObjectName>TimeLabelRemain</ObjectName>
+                            <Text>REMAIN</Text>
+                            <Connection>
+                              <ConfigKey>[Controls],ShowDurationRemaining</ConfigKey>
+                              <Transform><IsEqual>1</IsEqual></Transform>
+                              <BindProperty>highlight</BindProperty>
+                            </Connection>
+                          </Label>
+                          <Label>
+                            <ObjectName>TimeLabelSlash</ObjectName>
+                            <Text>/</Text>
+                          </Label>
+                          <Label>
+                            <ObjectName>TimeLabelTime</ObjectName>
+                            <Text>TIME</Text>
+                            <Connection>
+                              <ConfigKey>[Controls],ShowDurationRemaining</ConfigKey>
+                              <Transform><IsEqual>0</IsEqual></Transform>
+                              <BindProperty>highlight</BindProperty>
+                            </Connection>
+                          </Label>
+                        </Children>
+                      </WidgetGroup>
+                      <WidgetGroup>
+                        <ObjectName>DeckTrackTimeWrapper</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,0me</Size>
+                        <Children>
+                          <NumberPos>
+                            <ObjectName>DeckTrackTime</ObjectName>
+                            <TooltipId>track_time</TooltipId>
+                            <Group>[Channel<Variable name="channel"/>]</Group>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],playposition</ConfigKey>
+                            </Connection>
+                          </NumberPos>
+                        </Children>
+                      </WidgetGroup>
+                    </Children>
+                  </WidgetGroup>
+
+                  <!-- Tempo / Rate Range + micro pitch bend / reset -->
+                  <WidgetGroup>
+                    <ObjectName>DeckTempoPanel</ObjectName>
+                    <Layout>vertical</Layout>
+                    <Size>122f,0me</Size>
+                    <Children>
+                      <WidgetGroup>
+                        <ObjectName>DeckTempoRow</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,20f</Size>
+                        <Children>
+                          <Label>
+                            <ObjectName>DeckTempoCaption</ObjectName>
+                            <Text>TEMPO</Text>
+                          </Label>
+                          <WidgetGroup>
+                            <ObjectName>RateRangeBadge</ObjectName>
+                            <Layout>horizontal</Layout>
+                            <Size>46f,18f</Size>
+                            <Children>
+                              <RateRange>
+                                <TooltipId>rate_range_display</TooltipId>
+                                <ObjectName>RateDisplay</ObjectName>
+                                <Group>[Channel<Variable name="channel"/>]</Group>
+                                <Display>range</Display>
+                              </RateRange>
+                              <Label>
+                                <ObjectName>RateRangeSuffix</ObjectName>
+                                <Text>%</Text>
+                              </Label>
+                            </Children>
+                          </WidgetGroup>
+                        </Children>
+                      </WidgetGroup>
+                      <WidgetGroup>
+                        <ObjectName>DeckTempoPercentRow</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,30f</Size>
+                        <Children>
+                          <NumberRate>
+                            <ObjectName>DeckTempoPercent</ObjectName>
+                            <TooltipId>rate_display</TooltipId>
+                            <Group>[Channel<Variable name="channel"/>]</Group>
+                            <NumberOfDigits>2</NumberOfDigits>
+                          </NumberRate>
+                        </Children>
+                      </WidgetGroup>
+                      <WidgetGroup>
+                        <ObjectName>DeckTempoNudgeRow</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,18f</Size>
+                        <Children>
+                          <PushButton>
+                            <TooltipId>rate_temp_down_rate_temp_down_small</TooltipId>
+                            <ObjectName>DeckTempoNudge</ObjectName>
+                            <Size>0me,16f</Size>
+                            <NumberStates>1</NumberStates>
+                            <RightClickIsPushButton>true</RightClickIsPushButton>
+                            <State><Number>0</Number><Text>&#8722;</Text></State>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],rate_temp_down</ConfigKey>
+                              <ButtonState>LeftButton</ButtonState>
+                              <EmitOnPressAndRelease>true</EmitOnPressAndRelease>
+                              <ConnectValueToWidget>false</ConnectValueToWidget>
+                            </Connection>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],rate_temp_down_small</ConfigKey>
+                              <ButtonState>RightButton</ButtonState>
+                              <EmitOnPressAndRelease>true</EmitOnPressAndRelease>
+                              <ConnectValueToWidget>false</ConnectValueToWidget>
+                            </Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>DeckTempoNudge</ObjectName>
+                            <Size>0me,16f</Size>
+                            <NumberStates>1</NumberStates>
+                            <State><Number>0</Number><Text>0%</Text></State>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],rate_set_default</ConfigKey>
+                              <ConnectValueToWidget>false</ConnectValueToWidget>
+                            </Connection>
+                          </PushButton>
+                          <PushButton>
+                            <TooltipId>rate_temp_up_rate_temp_up_small</TooltipId>
+                            <ObjectName>DeckTempoNudge</ObjectName>
+                            <Size>0me,16f</Size>
+                            <NumberStates>1</NumberStates>
+                            <RightClickIsPushButton>true</RightClickIsPushButton>
+                            <State><Number>0</Number><Text>+</Text></State>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],rate_temp_up</ConfigKey>
+                              <ButtonState>LeftButton</ButtonState>
+                              <EmitOnPressAndRelease>true</EmitOnPressAndRelease>
+                              <ConnectValueToWidget>false</ConnectValueToWidget>
+                            </Connection>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],rate_temp_up_small</ConfigKey>
+                              <ButtonState>RightButton</ButtonState>
+                              <EmitOnPressAndRelease>true</EmitOnPressAndRelease>
+                              <ConnectValueToWidget>false</ConnectValueToWidget>
+                            </Connection>
+                          </PushButton>
+                        </Children>
+                      </WidgetGroup>
+                    </Children>
+                  </WidgetGroup>
+
+                  <!-- BPM / MASTER box with inline BPM Tap / Edit overlay -->
+                  <WidgetGroup>
+                    <ObjectName>DeckHeaderBpm</ObjectName>
+                    <Layout>vertical</Layout>
+                    <Size>98f,0me</Size>
+                    <Connection>
+                      <ConfigKey>[Channel<Variable name="channel"/>],sync_leader</ConfigKey>
+                      <BindProperty>highlight</BindProperty>
+                    </Connection>
+                    <Children>
+                      <WidgetGroup>
+                        <ObjectName>DeckHeaderBpmTitleRow</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,16f</Size>
+                        <Children>
+                          <Label>
+                            <ObjectName>DeckHeaderBpmTitle</ObjectName>
+                            <Text>BPM</Text>
+                          </Label>
+                          <Label>
+                            <ObjectName>BpmMaster</ObjectName>
+                            <Size>0me,0me</Size>
+                            <SizePolicy>me,me</SizePolicy>
+                            <Text>MASTER</Text>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],sync_leader</ConfigKey>
+                              <BindProperty>highlight</BindProperty>
+                            </Connection>
+                          </Label>
+                        </Children>
+                      </WidgetGroup>
+
+                      <WidgetGroup>
+                        <ObjectName>RX3BpmValueSpace</ObjectName>
+                        <Layout>stacked</Layout>
+                        <Size>0me,0me</Size>
+                        <SizePolicy>me,me</SizePolicy>
+                        <Children>
+                          <BpmEditor>
+                            <TooltipId>visual_bpm_edit</TooltipId>
+                            <ObjectName>DeckBpmEditor</ObjectName>
+                            <Group>[Channel<Variable name="channel"/>]</Group>
+                          </BpmEditor>
+                          <Number>
+                            <ObjectName>DeckHeaderBpmValue</ObjectName>
+                            <TooltipId>visual_bpm</TooltipId>
+                            <NumberOfDigits>1</NumberOfDigits>
+                            <Alignment>center</Alignment>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],visual_bpm</ConfigKey>
+                            </Connection>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],track_loaded</ConfigKey>
+                              <BindProperty>visible</BindProperty>
+                            </Connection>
+                            <Connection>
+                              <ConfigKey>[Channel<Variable name="channel"/>],sync_leader</ConfigKey>
+                              <BindProperty>highlight</BindProperty>
+                            </Connection>
+                          </Number>
+                        </Children>
+                      </WidgetGroup>
+                    </Children>
+                  </WidgetGroup>
+                </Children>
+              </WidgetGroup>
+
+              <!-- Full-width Overview Waveform -->
+              <WidgetGroup>
+                <ObjectName>DeckOverviewContainer</ObjectName>
+                <Layout>vertical</Layout>
+                <Size>0me,<Variable name="ovh"/>f</Size>
+                <Children>
+                  <Overview>
+                    <ObjectName>DeckOverview</ObjectName>
+                    <Size>0me,<Variable name="ovwf"/>f</Size>
+                    <Group>[Channel<Variable name="channel"/>]</Group>
+                    <BgColor>#000000</BgColor>
+                    <AxesColor>#00000000</AxesColor>
+                    <SignalColor>#1d6fe0</SignalColor>
+                    <SignalLowColor>#0055e1</SignalLowColor>
+                    <SignalMidColor>#b4690a</SignalMidColor>
+                    <SignalHighColor>#f5ebd7</SignalHighColor>
+                    <SignalRGBLowColor>#ff3030</SignalRGBLowColor>
+                    <SignalRGBMidColor>#32d060</SignalRGBMidColor>
+                    <SignalRGBHighColor>#357bff</SignalRGBHighColor>
+                    <PlayedOverlayColor>#99000000</PlayedOverlayColor>
+                    <PlayPosColor>#ffffff</PlayPosColor>
+                    <PlayPosWidth>2</PlayPosWidth>
+                    <DefaultMark>
+                      <Color>#ff8800</Color>
+                      <TextColor>#000000</TextColor>
+                      <Align>top</Align>
+                    </DefaultMark>
+                    <Mark>
+                      <Control>cue_point</Control>
+                      <Color>#eb870f</Color>
+                      <TextColor>#ffffff</TextColor>
+                      <Align>bottom</Align>
+                    </Mark>
+                    <Mark>
+                      <Control>loop_start_position</Control>
+                      <Color>#6ee128</Color>
+                      <TextColor>#000000</TextColor>
+                      <Align>bottom</Align>
+                    </Mark>
+                    <Mark>
+                      <Control>loop_end_position</Control>
+                      <Color>#6ee128</Color>
+                      <TextColor>#000000</TextColor>
+                      <Align>bottom</Align>
+                    </Mark>
+                    <MarkRange>
+                      <StartControl>loop_start_position</StartControl>
+                      <EndControl>loop_end_position</EndControl>
+                      <EnabledControl>loop_enabled</EnabledControl>
+                      <Color>#6ee128</Color>
+                      <Opacity>0.65</Opacity>
+                      <DisabledColor>#acacac</DisabledColor>
+                      <DisabledOpacity>0.12</DisabledOpacity>
+                    </MarkRange>
+                    <Connection>
+                      <ConfigKey>[Channel<Variable name="channel"/>],playposition</ConfigKey>
+                    </Connection>
+                  </Overview>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </TrackWidgetGroup>
+</Template>

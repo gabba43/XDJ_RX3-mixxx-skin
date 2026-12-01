@@ -1,0 +1,104 @@
+<!DOCTYPE template>
+<Template>
+  <TrackWidgetGroup>
+    <ObjectName>SamplerWrapper</ObjectName>
+    <Group>[Sampler<Variable name="sampler"/>]</Group>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>SamplerHeaderRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,22f</Size>
+        <Children>
+          <Label>
+            <ObjectName>SamplerIndex</ObjectName>
+            <Text>S<Variable name="sampler"/></Text>
+            <Size>26f,20f</Size>
+          </Label>
+          <TrackProperty>
+            <ObjectName>Sampler_Info</ObjectName>
+            <Group>[Sampler<Variable name="sampler"/>]</Group>
+            <Property>titleInfo</Property>
+            <Elide>right</Elide>
+          </TrackProperty>
+          <PushButton>
+            <TooltipId>eject</TooltipId>
+            <ObjectName>SamplerEject</ObjectName>
+            <Size>20f,20f</Size>
+            <NumberStates>1</NumberStates>
+            <State><Number>0</Number><Text>&#9167;</Text></State>
+            <Connection>
+              <ConfigKey>[Sampler<Variable name="sampler"/>],eject</ConfigKey>
+              <ConnectValueToWidget>false</ConnectValueToWidget>
+            </Connection>
+          </PushButton>
+        </Children>
+      </WidgetGroup>
+
+      <PushButton>
+        <TooltipId>cue_gotoandplay_cue_default</TooltipId>
+        <ObjectName>SamplerPad</ObjectName>
+        <SizePolicy>me,me</SizePolicy>
+        <MinimumSize>80,64</MinimumSize>
+        <NumberStates>2</NumberStates>
+        <RightClickIsPushButton>true</RightClickIsPushButton>
+        <State><Number>0</Number><Text>PLAY</Text></State>
+        <State><Number>1</Number><Text>PLAYING</Text></State>
+        <Connection>
+          <ButtonState>LeftButton</ButtonState>
+          <ConfigKey>[Sampler<Variable name="sampler"/>],cue_gotoandplay</ConfigKey>
+        </Connection>
+        <Connection>
+          <ButtonState>RightButton</ButtonState>
+          <ConfigKey>[Sampler<Variable name="sampler"/>],stop</ConfigKey>
+        </Connection>
+        <Connection>
+          <ConnectValueFromWidget>false</ConnectValueFromWidget>
+          <ConfigKey>[Sampler<Variable name="sampler"/>],play_latched</ConfigKey>
+        </Connection>
+      </PushButton>
+
+      <WidgetGroup>
+        <ObjectName>SamplerFooterRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,22f</Size>
+        <Children>
+          <PushButton>
+            <TooltipId>repeat</TooltipId>
+            <ObjectName>SamplerFooterBtn</ObjectName>
+            <Size>0me,20f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>LOOP</Text></State>
+            <State><Number>1</Number><Text>LOOP</Text></State>
+            <Connection>
+              <ConfigKey>[Sampler<Variable name="sampler"/>],repeat</ConfigKey>
+            </Connection>
+          </PushButton>
+          <PushButton>
+            <TooltipId>keylock</TooltipId>
+            <ObjectName>SamplerFooterBtn</ObjectName>
+            <Size>0me,20f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>KEY</Text></State>
+            <State><Number>1</Number><Text>KEY</Text></State>
+            <Connection>
+              <ConfigKey>[Sampler<Variable name="sampler"/>],keylock</ConfigKey>
+            </Connection>
+          </PushButton>
+          <PushButton>
+            <TooltipId>sync_enabled</TooltipId>
+            <ObjectName>SamplerFooterBtn</ObjectName>
+            <Size>0me,20f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>SYNC</Text></State>
+            <State><Number>1</Number><Text>SYNC</Text></State>
+            <Connection>
+              <ConfigKey>[Sampler<Variable name="sampler"/>],sync_enabled</ConfigKey>
+            </Connection>
+          </PushButton>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </TrackWidgetGroup>
+</Template>

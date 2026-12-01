@@ -1,0 +1,315 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetStack currentpage="[XDJ_RX3],side_panel">
+    <ObjectName>RX3ModeStripStack</ObjectName>
+    <Children>
+      <!-- Page 0: STATUS — Per-deck performance pads / beatgrid tools -->
+      <WidgetGroup trigger="[XDJ_RX3],panel_status">
+        <ObjectName>RX3StatusStrip</ObjectName>
+        <Layout>horizontal</Layout>
+        <Children>
+          <!-- Deck 1 Performance Pads / Grid -->
+          <WidgetGroup>
+            <ObjectName>RX3StatusDeckWide</ObjectName>
+            <Layout>vertical</Layout>
+            <Children>
+              <WidgetStack currentpage="[XDJ_RX3],grid_mode">
+                <ObjectName>RX3PerformanceToolsStack</ObjectName>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>vertical</Layout>
+                    <Children>
+                      <!-- Clickable Pad Mode Selector Row for Deck 1 -->
+                      <WidgetGroup>
+                        <ObjectName>RX3PadModeTabRow</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,18f</Size>
+                        <Children>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>HOT CUE</Text></State>
+                            <State><Number>1</Number><Text>HOT CUE</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck1_hotcue</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>BEAT LOOP</Text></State>
+                            <State><Number>1</Number><Text>BEAT LOOP</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck1_loop</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>SLIP LOOP</Text></State>
+                            <State><Number>1</Number><Text>SLIP LOOP</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck1_slip</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>BEAT JUMP</Text></State>
+                            <State><Number>1</Number><Text>BEAT JUMP</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck1_jump</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>GRID</Text></State>
+                            <State><Number>1</Number><Text>GRID</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck1_grid</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                        </Children>
+                      </WidgetGroup>
+
+                      <WidgetStack currentpage="[XDJ_RX3],pad_mode_1">
+                        <ObjectName>RX3PadModeStack</ObjectName>
+                        <Children>
+                          <WidgetGroup trigger="[XDJ_RX3],deck1_hotcue">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_hotcue_mode_page.xml"><SetVariable name="channel">1</SetVariable></Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck1_loop" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_loop_page.xml">
+                                <SetVariable name="channel">1</SetVariable>
+                                <SetVariable name="p1">0.25</SetVariable><SetVariable name="l1">1/4</SetVariable>
+                                <SetVariable name="p2">0.5</SetVariable><SetVariable name="l2">1/2</SetVariable>
+                                <SetVariable name="p3">1</SetVariable><SetVariable name="l3">1</SetVariable>
+                                <SetVariable name="p4">2</SetVariable><SetVariable name="l4">2</SetVariable>
+                                <SetVariable name="p5">4</SetVariable><SetVariable name="l5">4</SetVariable>
+                                <SetVariable name="p6">8</SetVariable><SetVariable name="l6">8</SetVariable>
+                                <SetVariable name="p7">16</SetVariable><SetVariable name="l7">16</SetVariable>
+                                <SetVariable name="p8">32</SetVariable><SetVariable name="l8">32</SetVariable>
+                              </Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck1_slip" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_slip_loop_page.xml">
+                                <SetVariable name="channel">1</SetVariable>
+                                <SetVariable name="p1">0.0625</SetVariable><SetVariable name="l1">1/16</SetVariable>
+                                <SetVariable name="p2">0.125</SetVariable><SetVariable name="l2">1/8</SetVariable>
+                                <SetVariable name="p3">0.25</SetVariable><SetVariable name="l3">1/4</SetVariable>
+                                <SetVariable name="p4">0.5</SetVariable><SetVariable name="l4">1/2</SetVariable>
+                                <SetVariable name="p5">1</SetVariable><SetVariable name="l5">1</SetVariable>
+                                <SetVariable name="p6">2</SetVariable><SetVariable name="l6">2</SetVariable>
+                                <SetVariable name="p7">4</SetVariable><SetVariable name="l7">4</SetVariable>
+                                <SetVariable name="p8">8</SetVariable><SetVariable name="l8">8</SetVariable>
+                              </Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck1_jump" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_jump_page.xml">
+                                <SetVariable name="channel">1</SetVariable>
+                                <SetVariable name="p1">1</SetVariable>
+                                <SetVariable name="p2">2</SetVariable>
+                                <SetVariable name="p3">4</SetVariable>
+                                <SetVariable name="p4">8</SetVariable>
+                              </Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck1_grid" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_grid_tools.xml"><SetVariable name="channel">1</SetVariable></Template>
+                            </Children>
+                          </WidgetGroup>
+                        </Children>
+                      </WidgetStack>
+                    </Children>
+                  </WidgetGroup>
+
+                  <!-- Global GRID override page -->
+                  <WidgetGroup>
+                    <Layout>vertical</Layout>
+                    <Children>
+                      <Label>
+                        <ObjectName>RX3ModeTitle</ObjectName>
+                        <Text>DECK 1 BEATGRID</Text>
+                        <Size>0me,18f</Size>
+                      </Label>
+                      <Template src="skin:rx3_grid_tools.xml"><SetVariable name="channel">1</SetVariable></Template>
+                    </Children>
+                  </WidgetGroup>
+                </Children>
+              </WidgetStack>
+            </Children>
+          </WidgetGroup>
+
+          <!-- Deck 2 Performance Pads / Grid -->
+          <WidgetGroup>
+            <ObjectName>RX3StatusDeckWide</ObjectName>
+            <Layout>vertical</Layout>
+            <Children>
+              <WidgetStack currentpage="[XDJ_RX3],grid_mode">
+                <ObjectName>RX3PerformanceToolsStack</ObjectName>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>vertical</Layout>
+                    <Children>
+                      <!-- Clickable Pad Mode Selector Row for Deck 2 -->
+                      <WidgetGroup>
+                        <ObjectName>RX3PadModeTabRow</ObjectName>
+                        <Layout>horizontal</Layout>
+                        <Size>0me,18f</Size>
+                        <Children>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>HOT CUE</Text></State>
+                            <State><Number>1</Number><Text>HOT CUE</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck2_hotcue</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>BEAT LOOP</Text></State>
+                            <State><Number>1</Number><Text>BEAT LOOP</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck2_loop</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>SLIP LOOP</Text></State>
+                            <State><Number>1</Number><Text>SLIP LOOP</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck2_slip</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>BEAT JUMP</Text></State>
+                            <State><Number>1</Number><Text>BEAT JUMP</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck2_jump</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                          <PushButton>
+                            <ObjectName>RX3PadModeTab</ObjectName>
+                            <Size>0me,18f</Size>
+                            <NumberStates>2</NumberStates>
+                            <LeftClickIsPushButton>true</LeftClickIsPushButton>
+                            <State><Number>0</Number><Text>GRID</Text></State>
+                            <State><Number>1</Number><Text>GRID</Text></State>
+                            <Connection><ConfigKey>[XDJ_RX3],deck2_grid</ConfigKey><EmitOnDownPress>true</EmitOnDownPress></Connection>
+                          </PushButton>
+                        </Children>
+                      </WidgetGroup>
+
+                      <WidgetStack currentpage="[XDJ_RX3],pad_mode_2">
+                        <ObjectName>RX3PadModeStack</ObjectName>
+                        <Children>
+                          <WidgetGroup trigger="[XDJ_RX3],deck2_hotcue">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_hotcue_mode_page.xml"><SetVariable name="channel">2</SetVariable></Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck2_loop" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_loop_page.xml">
+                                <SetVariable name="channel">2</SetVariable>
+                                <SetVariable name="p1">0.25</SetVariable><SetVariable name="l1">1/4</SetVariable>
+                                <SetVariable name="p2">0.5</SetVariable><SetVariable name="l2">1/2</SetVariable>
+                                <SetVariable name="p3">1</SetVariable><SetVariable name="l3">1</SetVariable>
+                                <SetVariable name="p4">2</SetVariable><SetVariable name="l4">2</SetVariable>
+                                <SetVariable name="p5">4</SetVariable><SetVariable name="l5">4</SetVariable>
+                                <SetVariable name="p6">8</SetVariable><SetVariable name="l6">8</SetVariable>
+                                <SetVariable name="p7">16</SetVariable><SetVariable name="l7">16</SetVariable>
+                                <SetVariable name="p8">32</SetVariable><SetVariable name="l8">32</SetVariable>
+                              </Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck2_slip" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_slip_loop_page.xml">
+                                <SetVariable name="channel">2</SetVariable>
+                                <SetVariable name="p1">0.0625</SetVariable><SetVariable name="l1">1/16</SetVariable>
+                                <SetVariable name="p2">0.125</SetVariable><SetVariable name="l2">1/8</SetVariable>
+                                <SetVariable name="p3">0.25</SetVariable><SetVariable name="l3">1/4</SetVariable>
+                                <SetVariable name="p4">0.5</SetVariable><SetVariable name="l4">1/2</SetVariable>
+                                <SetVariable name="p5">1</SetVariable><SetVariable name="l5">1</SetVariable>
+                                <SetVariable name="p6">2</SetVariable><SetVariable name="l6">2</SetVariable>
+                                <SetVariable name="p7">4</SetVariable><SetVariable name="l7">4</SetVariable>
+                                <SetVariable name="p8">8</SetVariable><SetVariable name="l8">8</SetVariable>
+                              </Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck2_jump" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_jump_page.xml">
+                                <SetVariable name="channel">2</SetVariable>
+                                <SetVariable name="p1">1</SetVariable>
+                                <SetVariable name="p2">2</SetVariable>
+                                <SetVariable name="p3">4</SetVariable>
+                                <SetVariable name="p4">8</SetVariable>
+                              </Template>
+                            </Children>
+                          </WidgetGroup>
+                          <WidgetGroup trigger="[XDJ_RX3],deck2_grid" on_hide_select="0">
+                            <Layout>horizontal</Layout>
+                            <Children>
+                              <Template src="skin:rx3_grid_tools.xml"><SetVariable name="channel">2</SetVariable></Template>
+                            </Children>
+                          </WidgetGroup>
+                        </Children>
+                      </WidgetStack>
+                    </Children>
+                  </WidgetGroup>
+
+                  <!-- Global GRID override page -->
+                  <WidgetGroup>
+                    <Layout>vertical</Layout>
+                    <Children>
+                      <Label>
+                        <ObjectName>RX3ModeTitle</ObjectName>
+                        <Text>DECK 2 BEATGRID</Text>
+                        <Size>0me,18f</Size>
+                      </Label>
+                      <Template src="skin:rx3_grid_tools.xml"><SetVariable name="channel">2</SetVariable></Template>
+                    </Children>
+                  </WidgetGroup>
+                </Children>
+              </WidgetStack>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Page 1: BEAT FX — Full 3-slot Effect Unit 1 strip -->
+      <WidgetGroup trigger="[XDJ_RX3],panel_beatfx" on_hide_select="0">
+        <ObjectName>RX3ModeStripPage</ObjectName>
+        <Layout>horizontal</Layout>
+        <Children>
+          <Template src="skin:rx3_beat_strip.xml"/>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetStack>
+</Template>

@@ -1,0 +1,152 @@
+<!DOCTYPE template>
+<Template>
+  <SetVariable name="Group">[PreviewDeck1]</SetVariable>
+  <WidgetGroup>
+    <ObjectName>PreviewDeckWrapper</ObjectName>
+    <Layout>horizontal</Layout>
+    <SizePolicy>me,max</SizePolicy>
+    <Connection>
+      <ConfigKey>[Skin],show_preview_decks</ConfigKey>
+      <BindProperty>visible</BindProperty>
+    </Connection>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>PreviewDeck</ObjectName>
+        <Layout>horizontal</Layout>
+        <SizePolicy>me,f</SizePolicy>
+        <Size>0me,62f</Size>
+        <Children>
+          <WidgetGroup>
+            <ObjectName>PreviewDeckLeftPart</ObjectName>
+            <Layout>vertical</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <ObjectName>PreviewTitleEjectRow</ObjectName>
+                <Layout>horizontal</Layout>
+                <Size>0me,20f</Size>
+                <Children>
+                  <WidgetGroup>
+                    <ObjectName>PreviewDeckTextBox</ObjectName>
+                    <Layout>stacked</Layout>
+                    <SizePolicy>me,f</SizePolicy>
+                    <Children>
+                      <TrackProperty>
+                        <ObjectName>PreviewTitle</ObjectName>
+                        <TooltipId>text</TooltipId>
+                        <Size>0me,20f</Size>
+                        <Elide>right</Elide>
+                        <Group><Variable name="Group"/></Group>
+                        <Property>info</Property>
+                      </TrackProperty>
+                      <Label>
+                        <ObjectName>PreviewLabel</ObjectName>
+                        <Size>0me,20f</Size>
+                        <Text>PREVIEW DECK</Text>
+                        <Connection>
+                          <ConfigKey><Variable name="Group"/>,track_loaded</ConfigKey>
+                          <Transform><Not/></Transform>
+                          <BindProperty>visible</BindProperty>
+                        </Connection>
+                      </Label>
+                    </Children>
+                  </WidgetGroup>
+
+                  <PushButton>
+                    <TooltipId>eject</TooltipId>
+                    <ObjectName>PreviewEject</ObjectName>
+                    <Size>20f,18f</Size>
+                    <NumberStates>1</NumberStates>
+                    <State><Number>0</Number><Text>&#9167;</Text></State>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,eject</ConfigKey>
+                      <ConnectValueToWidget>false</ConnectValueToWidget>
+                    </Connection>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,track_loaded</ConfigKey>
+                      <BindProperty>visible</BindProperty>
+                    </Connection>
+                  </PushButton>
+                </Children>
+              </WidgetGroup>
+
+              <WidgetGroup>
+                <ObjectName>PreviewPlayOverview</ObjectName>
+                <Layout>horizontal</Layout>
+                <Size>0me,36f</Size>
+                <Children>
+                  <PushButton>
+                    <TooltipId>cue_gotoandplay_cue_default</TooltipId>
+                    <ObjectName>PlayPreview</ObjectName>
+                    <Size>32f,34f</Size>
+                    <NumberStates>2</NumberStates>
+                    <RightClickIsPushButton>true</RightClickIsPushButton>
+                    <State><Number>0</Number><Text>&#9654;</Text></State>
+                    <State><Number>1</Number><Text>&#9632;</Text></State>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,play</ConfigKey>
+                      <ButtonState>LeftButton</ButtonState>
+                    </Connection>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,start</ConfigKey>
+                      <ButtonState>RightButton</ButtonState>
+                    </Connection>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,play_indicator</ConfigKey>
+                      <ConnectValueFromWidget>false</ConnectValueFromWidget>
+                    </Connection>
+                  </PushButton>
+
+                  <Overview>
+                    <ObjectName>PreviewOverview</ObjectName>
+                    <Size>0me,34f</Size>
+                    <Group><Variable name="Group"/></Group>
+                    <BgColor>#050607</BgColor>
+                    <AxesColor>#00000000</AxesColor>
+                    <SignalColor>#1d6fe0</SignalColor>
+                    <SignalLowColor>#0055e1</SignalLowColor>
+                    <SignalMidColor>#b4690a</SignalMidColor>
+                    <SignalHighColor>#f5ebd7</SignalHighColor>
+                    <PlayedOverlayColor>#99000000</PlayedOverlayColor>
+                    <PlayPosColor>#ffffff</PlayPosColor>
+                    <PlayPosWidth>2</PlayPosWidth>
+                    <Connection>
+                      <ConfigKey><Variable name="Group"/>,playposition</ConfigKey>
+                    </Connection>
+                  </Overview>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
+
+          <VuMeter>
+            <ObjectName>PreviewVuMeter</ObjectName>
+            <Size>6f,54f</Size>
+            <PathBack>skin:/images/preview_vu_bg.svg</PathBack>
+            <PathVu>skin:/images/preview_vu_over.svg</PathVu>
+            <Horizontal>false</Horizontal>
+            <PeakHoldSize>4</PeakHoldSize>
+            <PeakHoldTime>400</PeakHoldTime>
+            <PeakFallTime>50</PeakFallTime>
+            <PeakFallStep>2</PeakFallStep>
+            <Connection>
+              <ConfigKey><Variable name="Group"/>,vu_meter</ConfigKey>
+            </Connection>
+          </VuMeter>
+
+          <SliderComposed>
+            <TooltipId>pregain</TooltipId>
+            <ObjectName>PreviewGainSlider</ObjectName>
+            <Size>10f,54f</Size>
+            <Horizontal>false</Horizontal>
+            <Slider scalemode="STRETCH">skin:/images/slider_track_v.svg</Slider>
+            <Handle scalemode="STRETCH_ASPECT">skin:/images/slider_handle_v.svg</Handle>
+            <Connection>
+              <ConfigKey><Variable name="Group"/>,pregain</ConfigKey>
+            </Connection>
+          </SliderComposed>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

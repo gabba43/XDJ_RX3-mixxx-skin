@@ -1,0 +1,130 @@
+<!DOCTYPE skin>
+<skin>
+  <manifest>
+    <title>XDJ_RX3</title>
+    <author>gabba43 (adapted from NauticMixxx / pioneered-by-ntamas)</author>
+    <version>2.7.0</version>
+    <description>Standalone Pioneer XDJ-RX3 inspired two-deck performance skin for Mixxx 2.7 with compact transport controls, tabbed Browse/Library view, and Auto-DJ integration.</description>
+    <language>*</language>
+    <license>GPL-3.0</license>
+    <attributes>
+      <!-- Keep four engine decks available for controller mappings; two decks are displayed. -->
+      <attribute config_key="[App],num_decks">4</attribute>
+      <attribute config_key="[App],num_samplers">16</attribute>
+
+      <!-- Main tabbed navigation: 0 = PERFORMANCE, 1 = BROWSE, 2 = SAMPLERS -->
+      <attribute config_key="[Tab],current">0</attribute>
+
+      <!-- Performance bottom strip: 0 = STATUS (pads/grid), 1 = BEAT FX -->
+      <attribute config_key="[XDJ_RX3],side_panel">0</attribute>
+      <!-- Global GRID tool toggle inside STATUS strip: 0 = Pads, 1 = Grid tools -->
+      <attribute config_key="[XDJ_RX3],grid_mode">0</attribute>
+      <!-- Per-deck pad mode stacks: 0 = HOT CUE, 1 = BEAT LOOP, 2 = SLIP LOOP, 3 = BEAT JUMP, 4 = GRID -->
+      <attribute config_key="[XDJ_RX3],pad_mode_1">0</attribute>
+      <attribute config_key="[XDJ_RX3],pad_mode_2">0</attribute>
+
+      <!-- Standard Mixxx library sidebar preferences -->
+      <attribute persist="true" config_key="[Skin],show_preview_decks">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_library_coverart">1</attribute>
+      <attribute persist="true" config_key="[Skin],show_maximized_library">0</attribute>
+    </attributes>
+  </manifest>
+
+  <ObjectName>Mixxx</ObjectName>
+  <Style src="skin:style.qss"/>
+  <MinimumSize>1024,640</MinimumSize>
+  <SizePolicy>me,me</SizePolicy>
+  <Layout>vertical</Layout>
+
+  <LaunchImageStyle>
+    LaunchImage {
+      background-color: #000000;
+    }
+
+    QLabel {
+      image: url(skin:/images/rx3_empty_bg.svg);
+      background: transparent;
+      border: none;
+      margin-bottom: 12px;
+      min-width: 420px;
+      max-width: 420px;
+      min-height: 120px;
+      max-height: 120px;
+    }
+
+    QProgressBar {
+      background-color: #202020;
+      max-height: 4px;
+      border: 0;
+    }
+
+    QProgressBar::chunk {
+      background-color: #00839E;
+    }
+  </LaunchImageStyle>
+
+  <Children>
+    <SingletonDefinition>
+      <ObjectName>Topbar_Singleton</ObjectName>
+      <Children>
+        <Template src="skin:topbar.xml"/>
+      </Children>
+    </SingletonDefinition>
+
+    <SingletonDefinition>
+      <ObjectName>Overview_Singleton</ObjectName>
+      <Children>
+        <Template src="skin:overview.xml"/>
+      </Children>
+    </SingletonDefinition>
+
+    <SingletonDefinition>
+      <ObjectName>Library_Singleton</ObjectName>
+      <Children>
+        <Template src="skin:library.xml"/>
+      </Children>
+    </SingletonDefinition>
+
+    <SingletonDefinition>
+      <ObjectName>Samplers_Singleton</ObjectName>
+      <Children>
+        <Template src="skin:samplers.xml"/>
+      </Children>
+    </SingletonDefinition>
+
+    <WidgetGroup>
+      <ObjectName>SkinContainer</ObjectName>
+      <Size>0me,0me</Size>
+      <Layout>vertical</Layout>
+      <SizePolicy>me,me</SizePolicy>
+      <Children>
+        <WidgetGroup>
+          <ObjectName>RX3TopbarWrapper</ObjectName>
+          <Size>0me,38f</Size>
+          <Layout>vertical</Layout>
+          <Children>
+            <SingletonContainer>
+              <ObjectName>Topbar_Singleton</ObjectName>
+            </SingletonContainer>
+          </Children>
+        </WidgetGroup>
+
+        <WidgetStack currentpage="[Tab],current">
+          <ObjectName>TabStack</ObjectName>
+          <SizePolicy>me,me</SizePolicy>
+          <Children>
+            <SingletonContainer trigger="[Tab],overview">
+              <ObjectName>Overview_Singleton</ObjectName>
+            </SingletonContainer>
+            <SingletonContainer trigger="[Tab],library" on_hide_select="0">
+              <ObjectName>Library_Singleton</ObjectName>
+            </SingletonContainer>
+            <SingletonContainer trigger="[Tab],samplers" on_hide_select="0">
+              <ObjectName>Samplers_Singleton</ObjectName>
+            </SingletonContainer>
+          </Children>
+        </WidgetStack>
+      </Children>
+    </WidgetGroup>
+  </Children>
+</skin>

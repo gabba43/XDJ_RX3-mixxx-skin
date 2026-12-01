@@ -394,11 +394,6 @@
                         <Size>0me,0me</Size>
                         <SizePolicy>me,me</SizePolicy>
                         <Children>
-                          <BpmEditor>
-                            <TooltipId>visual_bpm_edit</TooltipId>
-                            <ObjectName>DeckBpmEditor</ObjectName>
-                            <Group>[Channel<Variable name="channel"/>]</Group>
-                          </BpmEditor>
                           <Number>
                             <ObjectName>DeckHeaderBpmValue</ObjectName>
                             <TooltipId>visual_bpm</TooltipId>
@@ -416,6 +411,12 @@
                               <BindProperty>highlight</BindProperty>
                             </Connection>
                           </Number>
+                          <BpmEditor>
+                            <TooltipId>visual_bpm_edit</TooltipId>
+                            <ObjectName>DeckBpmEditor</ObjectName>
+                            <Group>[Channel<Variable name="channel"/>]</Group>
+                            <NumberOfDigits>1</NumberOfDigits>
+                          </BpmEditor>
                         </Children>
                       </WidgetGroup>
                     </Children>

@@ -1,184 +1,24 @@
 <!DOCTYPE template>
 <Template>
-  <WidgetGroup>
-    <ObjectName>RX3BeatStrip</ObjectName>
-    <Layout>horizontal</Layout>
-    <Size>0me,88f</Size>
+  <WidgetStack currentpage="[XDJ_RX3],fx_unit">
+    <ObjectName>RX3BeatStripUnitStack</ObjectName>
     <Children>
-      <!-- Effect Unit 1 — Slot 1 -->
       <WidgetGroup>
-        <ObjectName>RX3FxSlotCard</ObjectName>
-        <Layout>vertical</Layout>
-        <Size>0me,0me</Size>
+        <Layout>horizontal</Layout>
         <Children>
-          <WidgetGroup>
-            <ObjectName>RX3FxSlotHeader</ObjectName>
-            <Layout>horizontal</Layout>
-            <Size>0me,30f</Size>
-            <Children>
-              <PushButton>
-                <TooltipId>EffectSlot_enabled</TooltipId>
-                <ObjectName>RX3FxSlotToggle</ObjectName>
-                <Size>42f,28f</Size>
-                <NumberStates>2</NumberStates>
-                <State><Number>0</Number><Text>FX 1</Text></State>
-                <State><Number>1</Number><Text>FX 1</Text></State>
-                <Connection>
-                  <ConfigKey>[EffectRack1_EffectUnit1_Effect1],enabled</ConfigKey>
-                </Connection>
-              </PushButton>
-              <EffectSelector>
-                <ObjectName>RX3BankSlot</ObjectName>
-                <Size>0me,28f</Size>
-                <EffectRack>1</EffectRack>
-                <EffectUnit>1</EffectUnit>
-                <Effect>1</Effect>
-              </EffectSelector>
-            </Children>
-          </WidgetGroup>
-          <SliderComposed>
-            <TooltipId>EffectSlot_metaknob</TooltipId>
-            <ObjectName>RX3FxSlotMetaSlider</ObjectName>
-            <Size>0me,20f</Size>
-            <Horizontal>true</Horizontal>
-            <Slider scalemode="STRETCH">skin:/images/slider_track_h.svg</Slider>
-            <Handle scalemode="STRETCH_ASPECT">skin:/images/slider_handle_h.svg</Handle>
-            <BarColor>#007CE0</BarColor>
-            <BarBgColor>#2c2c2c</BarBgColor>
-            <BarWidth>4</BarWidth>
-            <Connection>
-              <ConfigKey>[EffectRack1_EffectUnit1_Effect1],meta</ConfigKey>
-            </Connection>
-          </SliderComposed>
+          <Template src="skin:rx3_beat_strip_unit.xml">
+            <SetVariable name="fx_unit">1</SetVariable>
+          </Template>
         </Children>
       </WidgetGroup>
-
-      <!-- Effect Unit 1 — Slot 2 -->
       <WidgetGroup>
-        <ObjectName>RX3FxSlotCard</ObjectName>
-        <Layout>vertical</Layout>
-        <Size>0me,0me</Size>
+        <Layout>horizontal</Layout>
         <Children>
-          <WidgetGroup>
-            <ObjectName>RX3FxSlotHeader</ObjectName>
-            <Layout>horizontal</Layout>
-            <Size>0me,30f</Size>
-            <Children>
-              <PushButton>
-                <TooltipId>EffectSlot_enabled</TooltipId>
-                <ObjectName>RX3FxSlotToggle</ObjectName>
-                <Size>42f,28f</Size>
-                <NumberStates>2</NumberStates>
-                <State><Number>0</Number><Text>FX 2</Text></State>
-                <State><Number>1</Number><Text>FX 2</Text></State>
-                <Connection>
-                  <ConfigKey>[EffectRack1_EffectUnit1_Effect2],enabled</ConfigKey>
-                </Connection>
-              </PushButton>
-              <EffectSelector>
-                <ObjectName>RX3BankSlot</ObjectName>
-                <Size>0me,28f</Size>
-                <EffectRack>1</EffectRack>
-                <EffectUnit>1</EffectUnit>
-                <Effect>2</Effect>
-              </EffectSelector>
-            </Children>
-          </WidgetGroup>
-          <SliderComposed>
-            <TooltipId>EffectSlot_metaknob</TooltipId>
-            <ObjectName>RX3FxSlotMetaSlider</ObjectName>
-            <Size>0me,20f</Size>
-            <Horizontal>true</Horizontal>
-            <Slider scalemode="STRETCH">skin:/images/slider_track_h.svg</Slider>
-            <Handle scalemode="STRETCH_ASPECT">skin:/images/slider_handle_h.svg</Handle>
-            <BarColor>#007CE0</BarColor>
-            <BarBgColor>#2c2c2c</BarBgColor>
-            <BarWidth>4</BarWidth>
-            <Connection>
-              <ConfigKey>[EffectRack1_EffectUnit1_Effect2],meta</ConfigKey>
-            </Connection>
-          </SliderComposed>
-        </Children>
-      </WidgetGroup>
-
-      <!-- Effect Unit 1 — Slot 3 -->
-      <WidgetGroup>
-        <ObjectName>RX3FxSlotCard</ObjectName>
-        <Layout>vertical</Layout>
-        <Size>0me,0me</Size>
-        <Children>
-          <WidgetGroup>
-            <ObjectName>RX3FxSlotHeader</ObjectName>
-            <Layout>horizontal</Layout>
-            <Size>0me,30f</Size>
-            <Children>
-              <PushButton>
-                <TooltipId>EffectSlot_enabled</TooltipId>
-                <ObjectName>RX3FxSlotToggle</ObjectName>
-                <Size>42f,28f</Size>
-                <NumberStates>2</NumberStates>
-                <State><Number>0</Number><Text>FX 3</Text></State>
-                <State><Number>1</Number><Text>FX 3</Text></State>
-                <Connection>
-                  <ConfigKey>[EffectRack1_EffectUnit1_Effect3],enabled</ConfigKey>
-                </Connection>
-              </PushButton>
-              <EffectSelector>
-                <ObjectName>RX3BankSlot</ObjectName>
-                <Size>0me,28f</Size>
-                <EffectRack>1</EffectRack>
-                <EffectUnit>1</EffectUnit>
-                <Effect>3</Effect>
-              </EffectSelector>
-            </Children>
-          </WidgetGroup>
-          <SliderComposed>
-            <TooltipId>EffectSlot_metaknob</TooltipId>
-            <ObjectName>RX3FxSlotMetaSlider</ObjectName>
-            <Size>0me,20f</Size>
-            <Horizontal>true</Horizontal>
-            <Slider scalemode="STRETCH">skin:/images/slider_track_h.svg</Slider>
-            <Handle scalemode="STRETCH_ASPECT">skin:/images/slider_handle_h.svg</Handle>
-            <BarColor>#007CE0</BarColor>
-            <BarBgColor>#2c2c2c</BarBgColor>
-            <BarWidth>4</BarWidth>
-            <Connection>
-              <ConfigKey>[EffectRack1_EffectUnit1_Effect3],meta</ConfigKey>
-            </Connection>
-          </SliderComposed>
-        </Children>
-      </WidgetGroup>
-
-      <!-- Effect Unit 1 Mix Mode & Headphone Cue -->
-      <WidgetGroup>
-        <ObjectName>RX3FxStripUtils</ObjectName>
-        <Layout>vertical</Layout>
-        <Size>92f,0me</Size>
-        <Children>
-          <PushButton>
-            <TooltipId>EffectUnit_mix_mode</TooltipId>
-            <ObjectName>RX3FxUtilButton</ObjectName>
-            <Size>88f,26f</Size>
-            <NumberStates>2</NumberStates>
-            <State><Number>0</Number><Text>DRY/WET</Text></State>
-            <State><Number>1</Number><Text>DRY+WET</Text></State>
-            <Connection>
-              <ConfigKey>[EffectRack1_EffectUnit1],mix_mode</ConfigKey>
-            </Connection>
-          </PushButton>
-          <PushButton>
-            <TooltipId>EffectUnit_headphones_enabled</TooltipId>
-            <ObjectName>RX3FxUtilButton</ObjectName>
-            <Size>88f,26f</Size>
-            <NumberStates>2</NumberStates>
-            <State><Number>0</Number><Text>PFL CUE</Text></State>
-            <State><Number>1</Number><Text>PFL CUE</Text></State>
-            <Connection>
-              <ConfigKey>[EffectRack1_EffectUnit1],group_[Headphone]_enable</ConfigKey>
-            </Connection>
-          </PushButton>
+          <Template src="skin:rx3_beat_strip_unit.xml">
+            <SetVariable name="fx_unit">2</SetVariable>
+          </Template>
         </Children>
       </WidgetGroup>
     </Children>
-  </WidgetGroup>
+  </WidgetStack>
 </Template>

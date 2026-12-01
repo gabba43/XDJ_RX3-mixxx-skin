@@ -17,6 +17,8 @@
 
       <!-- Performance bottom strip: 0 = STATUS (pads/grid), 1 = BEAT FX -->
       <attribute config_key="[XDJ_RX3],side_panel">0</attribute>
+      <!-- Active Beat FX unit selector: 0 = Effect Unit 1, 1 = Effect Unit 2 -->
+      <attribute config_key="[XDJ_RX3],fx_unit">0</attribute>
       <!-- Global GRID tool toggle inside STATUS strip: 0 = Pads, 1 = Grid tools -->
       <attribute config_key="[XDJ_RX3],grid_mode">0</attribute>
       <!-- Per-deck pad mode stacks: 0 = HOT CUE, 1 = BEAT LOOP, 2 = SLIP LOOP, 3 = BEAT JUMP, 4 = GRID -->

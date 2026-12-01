@@ -1,0 +1,152 @@
+<!DOCTYPE template>
+<Template>
+  <WidgetGroup>
+    <ObjectName>RX3FxContent</ObjectName>
+    <Layout>vertical</Layout>
+    <Children>
+      <WidgetGroup>
+        <ObjectName>RX3FxSelectorRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,32f</Size>
+        <Children>
+          <EffectSelector>
+            <ObjectName>RX3BeatFxSelector</ObjectName>
+            <Size>0me,32f</Size>
+            <EffectRack>1</EffectRack>
+            <EffectUnit><Variable name="fx_unit"/></EffectUnit>
+            <Effect>1</Effect>
+          </EffectSelector>
+          <EffectChainPresetButton>
+            <ObjectName>RX3FxPresetButton</ObjectName>
+            <Size>28f,32f</Size>
+            <EffectUnit><Variable name="fx_unit"/></EffectUnit>
+          </EffectChainPresetButton>
+        </Children>
+      </WidgetGroup>
+
+      <Label>
+        <ObjectName>RX3BeatFxCaption</ObjectName>
+        <Text>UNIT <Variable name="fx_unit"/> CH SELECT</Text>
+        <Size>0me,18f</Size>
+      </Label>
+
+      <!-- Independent channel toggles for this Effect Unit (DK 1, DK 2, MAIN can each be toggled separately) -->
+      <WidgetGroup>
+        <ObjectName>RX3FxAssignRow</ObjectName>
+        <Layout>horizontal</Layout>
+        <Size>0me,28f</Size>
+        <Children>
+          <PushButton>
+            <TooltipId>EffectUnit_deck_enabled</TooltipId>
+            <ObjectName>RX3FxAssignButton</ObjectName>
+            <Size>0me,26f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>DK 1</Text></State>
+            <State><Number>1</Number><Text>DK 1</Text></State>
+            <Connection>
+              <ConfigKey>[EffectRack1_EffectUnit<Variable name="fx_unit"/>],group_[Channel1]_enable</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <PushButton>
+            <TooltipId>EffectUnit_deck_enabled</TooltipId>
+            <ObjectName>RX3FxAssignButton</ObjectName>
+            <Size>0me,26f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>DK 2</Text></State>
+            <State><Number>1</Number><Text>DK 2</Text></State>
+            <Connection>
+              <ConfigKey>[EffectRack1_EffectUnit<Variable name="fx_unit"/>],group_[Channel2]_enable</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <PushButton>
+            <TooltipId>EffectUnit_main_enabled</TooltipId>
+            <ObjectName>RX3FxMaster</ObjectName>
+            <Size>0me,26f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>MAIN</Text></State>
+            <State><Number>1</Number><Text>MAIN</Text></State>
+            <Connection>
+              <ConfigKey>[EffectRack1_EffectUnit<Variable name="fx_unit"/>],group_[Master]_enable</ConfigKey>
+            </Connection>
+          </PushButton>
+        </Children>
+      </WidgetGroup>
+
+      <!-- Primary slot toggle + MIX / SUPER sliders -->
+      <WidgetGroup>
+        <ObjectName>RX3BeatFxReadout</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,min</SizePolicy>
+        <Children>
+          <PushButton>
+            <TooltipId>EffectSlot_enabled</TooltipId>
+            <ObjectName>RX3FxOnButton</ObjectName>
+            <Size>0me,26f</Size>
+            <NumberStates>2</NumberStates>
+            <State><Number>0</Number><Text>U<Variable name="fx_unit"/> FX 1 OFF</Text></State>
+            <State><Number>1</Number><Text>U<Variable name="fx_unit"/> FX 1 ON</Text></State>
+            <Connection>
+              <ConfigKey>[EffectRack1_EffectUnit<Variable name="fx_unit"/>_Effect1],enabled</ConfigKey>
+            </Connection>
+          </PushButton>
+
+          <WidgetGroup>
+            <ObjectName>RX3FxSliderBlock</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>0me,32f</Size>
+            <Children>
+              <Label>
+                <ObjectName>RX3FxSliderLabel</ObjectName>
+                <Text>WET / DRY</Text>
+                <Size>0me,14f</Size>
+              </Label>
+              <SliderComposed>
+                <TooltipId>EffectUnit_mix</TooltipId>
+                <ObjectName>RX3FxSlider</ObjectName>
+                <Size>0me,16f</Size>
+                <Horizontal>true</Horizontal>
+                <Slider scalemode="STRETCH">skin:/images/slider_track_h.svg</Slider>
+                <Handle scalemode="STRETCH_ASPECT">skin:/images/slider_handle_h.svg</Handle>
+                <BarColor>#007CE0</BarColor>
+                <BarBgColor>#2c2c2c</BarBgColor>
+                <BarWidth>4</BarWidth>
+                <Connection>
+                  <ConfigKey>[EffectRack1_EffectUnit<Variable name="fx_unit"/>],mix</ConfigKey>
+                </Connection>
+              </SliderComposed>
+            </Children>
+          </WidgetGroup>
+
+          <WidgetGroup>
+            <ObjectName>RX3FxSliderBlock</ObjectName>
+            <Layout>vertical</Layout>
+            <Size>0me,32f</Size>
+            <Children>
+              <Label>
+                <ObjectName>RX3FxSliderLabel</ObjectName>
+                <Text>SUPER / DEPTH</Text>
+                <Size>0me,14f</Size>
+              </Label>
+              <SliderComposed>
+                <TooltipId>EffectUnit_super1</TooltipId>
+                <ObjectName>RX3FxSlider</ObjectName>
+                <Size>0me,16f</Size>
+                <Horizontal>true</Horizontal>
+                <Slider scalemode="STRETCH">skin:/images/slider_track_h.svg</Slider>
+                <Handle scalemode="STRETCH_ASPECT">skin:/images/slider_handle_h.svg</Handle>
+                <BarColor>#F87020</BarColor>
+                <BarBgColor>#2c2c2c</BarBgColor>
+                <BarWidth>4</BarWidth>
+                <Connection>
+                  <ConfigKey>[EffectRack1_EffectUnit<Variable name="fx_unit"/>],super1</ConfigKey>
+                </Connection>
+              </SliderComposed>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>

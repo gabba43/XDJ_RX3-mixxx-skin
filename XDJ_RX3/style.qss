@@ -467,6 +467,49 @@ WPushButton[displayValue="1"] {
   qproperty-alignment: 'AlignLeft | AlignVCenter';
 }
 
+#RX3FxUnitTabs {
+  background-color: #181818;
+  border-bottom: 1px solid #323232;
+  padding: 2px 6px;
+  qproperty-layoutSpacing: 4;
+}
+
+#RX3FxUnitTab {
+  background-color: #101010;
+  color: #8a8f94;
+  border: 1px solid #383838;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+#RX3FxUnitTab:hover {
+  color: #ffffff;
+  border-color: #666666;
+}
+
+#RX3FxUnitTab[displayValue="1"] {
+  background-color: #007CE0;
+  color: #ffffff;
+  border: 1px solid #35a0ff;
+}
+
+#RX3FxUnitStack,
+#RX3BeatStripUnitStack {
+  background-color: transparent;
+  border: 0;
+}
+
+#RX3FxSelectorRow {
+  background-color: transparent;
+  qproperty-layoutSpacing: 4;
+}
+
+#RX3FxStripUnitCol {
+  background-color: transparent;
+  qproperty-layoutSpacing: 6;
+  qproperty-layoutAlignment: 'AlignVCenter';
+}
+
 #RX3FxPresetButton {
   background-color: #202020;
   color: #d8dce0;
@@ -482,7 +525,7 @@ WPushButton[displayValue="1"] {
 #RX3FxContent {
   background-color: #202020;
   padding: 6px 8px 8px 8px;
-  qproperty-layoutSpacing: 6;
+  qproperty-layoutSpacing: 5;
 }
 
 #RX3BeatFxSelector,
@@ -1136,8 +1179,67 @@ WEffectSelector#RX3BankSlot {
   color: #F87020;
 }
 
+WBpmEditor,
 #DeckBpmEditor {
   background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+#BpmClickOverlay,
+#BpmClickOverlay:hover,
+#BpmClickOverlay:pressed,
+#BpmClickOverlay:focus {
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+#BpmTapSelectButton,
+#BpmEditSelectButton {
+  background-color: #181818;
+  border: 1px solid #3c3e40;
+  padding: 0;
+  margin: 0;
+}
+
+#BpmTapSelectButton {
+  border-right: 0;
+  image: url(skin:/icons/bpm_tap.svg);
+}
+
+#BpmEditSelectButton {
+  image: url(skin:/icons/bpm_edit.svg);
+}
+
+#BpmTapSelectButton:hover,
+#BpmEditSelectButton:hover {
+  background-color: #242424;
+  border-color: #00839E;
+}
+
+#BpmTapButton,
+#BpmTapButton:focus {
+  background-color: rgba(248, 112, 32, 45);
+  border: 1px solid #F87020;
+  outline: none;
+}
+
+#BpmTapButton:pressed {
+  background-color: rgba(248, 112, 32, 110);
+  border: 1px solid #ff9c54;
+}
+
+WBpmEditor QDoubleSpinBox,
+WBpmEditor QDoubleSpinBox:focus {
+  background-color: #101010;
+  color: #ffffff;
+  border: 1px solid #007CE0;
+  selection-background-color: #007CE0;
+  selection-color: #ffffff;
+  font-size: 16px;
+  padding: 2px;
 }
 
 /* Deck Overview Waveform */
